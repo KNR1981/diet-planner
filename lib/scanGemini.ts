@@ -5,8 +5,12 @@
  */
 import { SCAN_SYSTEM, SCAN_USER, ScanSchema, type ScanAnswer } from "./scanPrompt";
 
-/** "gemini-flash-latest" follows Google's newest Flash model; set GEMINI_MODEL to pin one. */
-const DEFAULT_MODEL = "gemini-flash-latest";
+/**
+ * Models to try in order: when one is busy (Google's free tier often is) or
+ * slow, the next one answers. Set GEMINI_MODEL to try one model first.
+ */
+const MODELS = ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-flash-latest"];
+const PER_MODEL_TIMEOUT_MS = 40_000;
 
 /** The answer's shape, in the schema format Gemini reads. */
 const RESPONSE_SCHEMA = {
@@ -38,7 +42,19 @@ const RESPONSE_SCHEMA = {
 export type GeminiOutcome = { answer: ScanAnswer } | { error: "not_connected" | "limit" | "failed" };
 
 export async function geminiScan(key: string, mediaType: string, data: string): Promise<GeminiOutcome> {
-  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+  const first = process.env.GEMINI_MODEL?.trim();
+  const models = first ? [first, ...MODELS.filter((m) => m !== first)] : MODELS;
+  let hitLimit = false;
+  for (const model of models) {
+    const out = await tryModel(model, key, mediaType, data);
+    if (out === "limit") hitLimit = true;
+    else if (out !== "busy") return out;
+  }
+  return { error: hitLimit ? "limit" : "failed" };
+}
+
+/** One model's answer, or "busy" / "limit" when the next model should be tried. */
+async function tryModel(model: string, key: string, mediaType: string, data: string): Promise<GeminiOutcome | "busy" | "limit"> {
   let res: Response;
   try {
     res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
@@ -49,18 +65,21 @@ export async function geminiScan(key: string, mediaType: string, data: string): 
         contents: [{ role: "user", parts: [{ inline_data: { mime_type: mediaType, data } }, { text: SCAN_USER }] }],
         generationConfig: { responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA, temperature: 0.2 },
       }),
-      signal: AbortSignal.timeout(90_000),
+      signal: AbortSignal.timeout(PER_MODEL_TIMEOUT_MS),
     });
   } catch (err) {
-    console.error("[scan] Gemini request failed", err instanceof Error ? err.message : err);
-    return { error: "failed" };
+    console.error(`[scan] Gemini ${model} did not answer`, err instanceof Error ? err.message : err);
+    return "busy";
   }
 
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const status = body?.error?.status as string | undefined;
-    console.error("[scan] Gemini error", res.status, status, body?.error?.message);
-    if (res.status === 429 || status === "RESOURCE_EXHAUSTED") return { error: "limit" };
+    console.error(`[scan] Gemini ${model} error`, res.status, status, body?.error?.message);
+    // Overloaded, retired or not offered to this key: try the next model.
+    if (res.status === 503 || res.status === 500 || res.status === 404 || status === "UNAVAILABLE" || status === "NOT_FOUND") return "busy";
+    // Free-tier limits are per model, so another model may still have checks left.
+    if (res.status === 429 || status === "RESOURCE_EXHAUSTED") return "limit";
     if (res.status === 401 || res.status === 403 || JSON.stringify(body ?? "").includes("API_KEY_INVALID")) return { error: "not_connected" };
     return { error: "failed" };
   }
@@ -75,5 +94,5 @@ export async function geminiScan(key: string, mediaType: string, data: string): 
   } catch {
     console.error("[scan] Gemini answer was not JSON");
   }
-  return { error: "failed" };
+  return "busy"; // a garbled answer: let the next model try
 }
