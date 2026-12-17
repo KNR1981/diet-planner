@@ -26,7 +26,8 @@ try {
   if ($files.Count -gt 30) { $body += "`n- ...and $($files.Count - 30) more" }
 
   $msgFile = Join-Path $env:TEMP "diet-planner-commit.txt"
-  Set-Content -Path $msgFile -Value "$subject`n`n$body" -Encoding utf8
+  # UTF-8 without a byte-order mark, so the commit subject has no hidden character.
+  [IO.File]::WriteAllText($msgFile, "$subject`n`n$body", (New-Object Text.UTF8Encoding $false))
   git commit -q -F $msgFile
   Remove-Item $msgFile
   git push -q origin main
