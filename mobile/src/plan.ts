@@ -3,7 +3,7 @@
  * website falls back to), so the demo works without the AI server.
  */
 import { planDay, targets } from "@shared/nutrition";
-import { libraryPlan, librarySwap, recipeById, recipeId, type Recipe } from "@shared/recipes";
+import { libraryPlan, librarySwap, recipeById, recipeId, recipeKind, type Recipe } from "@shared/recipes";
 import type { DayPlan, Meal, Profile } from "@shared/types";
 import { todayKey, updateDay } from "./store";
 
@@ -53,4 +53,4 @@ export function recipeFor(m: Meal) {
 export const sum = <T,>(a: T[], k: keyof T) => a.reduce((s, x) => s + (Number(x[k]) || 0), 0);
 
 /** Green food-label mark: recipes that suit vegetarians. */
-export const isVeg = (r: Recipe) => r.ok.includes("veg") || r.ok.includes("vegan") || r.ok.includes("jain");
+export const isVeg = (r: Recipe) => recipeKind(r) === "veg";

@@ -289,6 +289,35 @@ const narrow = <T,>(a: T[], keep: (x: T) => boolean) => {
   return b.length ? b : a;
 };
 
+/** What a dish contains: meat or fish, else egg, else it is vegetarian. */
+export function recipeKind(r: Pick<Recipe, "g">): "veg" | "egg" | "meat" {
+  const fs = foodsIn(r.g);
+  return fs.some((x) => x.diet === "meat") ? "meat" : fs.some((x) => x.diet === "egg") ? "egg" : "veg";
+}
+
+/** Recipe-list filters: by what the dish is, not by who may eat it. */
+export const RECIPE_FILTERS = [
+  { v: "all", l: "All" },
+  { v: "veg", l: "Veg" },
+  { v: "egg", l: "Egg" },
+  { v: "non", l: "Non-veg" },
+  { v: "vegan", l: "Vegan" },
+  { v: "jain", l: "Jain" },
+] as const;
+export type RecipeFilter = (typeof RECIPE_FILTERS)[number]["v"];
+
+export function matchesFilter(r: Recipe, f: RecipeFilter): boolean {
+  if (f === "all") return true;
+  if (f === "veg") return recipeKind(r) === "veg";
+  if (f === "egg") return recipeKind(r) === "egg";
+  if (f === "non") return recipeKind(r) === "meat";
+  return r.ok.includes(f);
+}
+
+/** The filter the list opens on: the person's own diet where it narrows things down. */
+export const defaultFilter = (diet: Diet | undefined): RecipeFilter =>
+  diet === "veg" || diet === "vegan" || diet === "jain" ? diet : "all";
+
 /** True when a recipe has none of the foods the person avoids. */
 export function avoidsAll(r: Pick<Recipe, "g">, avoid: readonly string[]): boolean {
   return !foodsIn(r.g).some((x) => x.avoid?.some((a) => avoid.includes(a)));

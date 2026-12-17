@@ -2,9 +2,7 @@
 import { router } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, View } from "react-native";
-import { OPTS } from "@shared/options";
-import { LIB, recipeId, type Recipe } from "@shared/recipes";
-import type { Diet } from "@shared/types";
+import { LIB, RECIPE_FILTERS, defaultFilter, matchesFilter, recipeId, type Recipe, type RecipeFilter } from "@shared/recipes";
 import { isVeg } from "../../plan";
 import { useStore } from "../../store";
 import { Chip, Photo, Pill, Row, Screen, T, VegMark } from "../../ui/kit";
@@ -21,11 +19,11 @@ const fitsTime = (r: Recipe, v: string) => v === "any" || effort(r.m) === TIMES.
 export default function RecipesScreen() {
   const t = useTheme();
   const s = useStore();
-  const [diet, setDiet] = useState<Diet>(s?.profile?.diet ?? "veg");
+  const [diet, setDiet] = useState<RecipeFilter>(defaultFilter(s?.profile?.diet));
   const [time, setTime] = useState<string>("any");
   const [origin, setOrigin] = useState<string>("all");
 
-  const list = LIB.filter((r) => r.ok.includes(diet) && fitsTime(r, time) && (origin === "all" || (origin === "world") === !!r.w));
+  const list = LIB.filter((r) => matchesFilter(r, diet) && fitsTime(r, time) && (origin === "all" || (origin === "world") === !!r.w));
 
   return (
     <Screen>
@@ -33,7 +31,7 @@ export default function RecipesScreen() {
       <T kind="h1" style={{ marginTop: 2 }}>Recipes</T>
 
       <Filters>
-        {OPTS.diet.map((o) => <Chip key={o.v} label={o.l} on={diet === o.v} onPress={() => setDiet(o.v as Diet)} />)}
+        {RECIPE_FILTERS.map((o) => <Chip key={o.v} label={o.l} on={diet === o.v} onPress={() => setDiet(o.v)} />)}
       </Filters>
       <Filters>
         {TIMES.map((o) => <Chip key={o.v} label={o.l} on={time === o.v} onPress={() => setTime(o.v)} />)}

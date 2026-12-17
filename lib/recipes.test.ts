@@ -3,7 +3,7 @@ import { targets } from "./nutrition";
 import { scaleQty } from "./quantity";
 import { foodsIn, nutritionOf } from "./foods";
 import { OPTS } from "./options";
-import { avoidsAll, BOOSTERS, boostersFor, COOK_LIMIT, libraryPlan, LIB, librarySwap, recipeById, recipeId } from "./recipes";
+import { avoidsAll, BOOSTERS, matchesFilter, boostersFor, COOK_LIMIT, libraryPlan, LIB, librarySwap, recipeById, recipeId } from "./recipes";
 import type { Diet, Meal, Profile } from "./types";
 
 /** kcal taken by a protein side on this meal (0 if none). */
@@ -147,6 +147,17 @@ describe("recipe choice", () => {
     const cut = names({ ...base, goal: "cut", prot: [], grain: [], veg: [] });
     const lose = names({ ...base, goal: "lose", prot: [], grain: [], veg: [] });
     expect(avg(cut)).toBeGreaterThan(avg(lose));
+  });
+
+  it("filters the recipe list by what each dish is", () => {
+    const of = (f: Parameters<typeof matchesFilter>[1]) => LIB.filter((r) => matchesFilter(r, f));
+    const meatWords = /chicken|fish|mutton|prawn/i;
+    expect(of("non").length).toBeGreaterThan(0);
+    expect(of("non").every((r) => meatWords.test(r.n))).toBe(true);
+    expect(of("veg").some((r) => meatWords.test(r.n) || /egg|omelette|shakshuka/i.test(r.n))).toBe(false);
+    expect(of("egg").every((r) => /egg|omelette|shakshuka/i.test(r.n))).toBe(true);
+    expect(of("veg").length + of("egg").length + of("non").length).toBe(LIB.length);
+    expect(of("all")).toHaveLength(LIB.length);
   });
 
   it("keeps 'Indian and world' mostly Indian", () => {

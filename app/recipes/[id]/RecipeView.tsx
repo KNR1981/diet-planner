@@ -6,7 +6,7 @@ import { FoodImage } from "@/components/FoodImage";
 import { Icon } from "@/components/Icon";
 import { VegMark } from "@/components/VegMark";
 import { targets } from "@/lib/nutrition";
-import { recipeById, recipeForPerson, recipeMeal } from "@/lib/recipes";
+import { recipeById, recipeForPerson, recipeKind, recipeMeal } from "@/lib/recipes";
 import { todayKey, updateDay, useStore } from "@/lib/store";
 
 export function RecipeView({ id }: { id: string }) {
@@ -16,7 +16,7 @@ export function RecipeView({ id }: { id: string }) {
   const p = s?.profile ?? null;
   // Scaled to the person's calories for this meal once we know them; the listed portion until then.
   const m = p ? recipeForPerson(r, p, targets(p)) : recipeMeal(r);
-  const veg = r.ok.includes("veg") || r.ok.includes("vegan");
+  const veg = recipeKind(r) === "veg";
 
   const ate = () => {
     updateDay(todayKey(), (d) => {

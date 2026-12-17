@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { FoodImage } from "@/components/FoodImage";
 import { VegMark } from "@/components/VegMark";
-import { OPTS } from "@/lib/options";
-import { LIB, recipeId } from "@/lib/recipes";
+import { LIB, RECIPE_FILTERS, defaultFilter, matchesFilter, recipeId, recipeKind, type RecipeFilter } from "@/lib/recipes";
 import { useStore } from "@/lib/store";
 import type { Diet } from "@/lib/types";
 
@@ -20,15 +19,15 @@ const EFFORT_LOOK = { easy: ["Easy", "bg-tint-leaf text-leaf"], medium: ["Medium
 export default function RecipesPage() {
   const s = useStore();
   if (!s) return <p className="py-16 text-center text-mut">Loading recipes…</p>;
-  return <Library initialDiet={s.profile?.diet ?? "veg"} />;
+  return <Library initialDiet={s.profile?.diet} />;
 }
 
-function Library({ initialDiet }: { initialDiet: Diet }) {
-  const [diet, setDiet] = useState<Diet>(initialDiet);
+function Library({ initialDiet }: { initialDiet: Diet | undefined }) {
+  const [diet, setDiet] = useState<RecipeFilter>(defaultFilter(initialDiet));
   const [time, setTime] = useState<Time>("all");
   const [origin, setOrigin] = useState<Origin>("all");
 
-  const list = LIB.filter((r) => r.ok.includes(diet))
+  const list = LIB.filter((r) => matchesFilter(r, diet))
     .filter((r) => time === "all" || effort(r.m) === time)
     .filter((r) => origin === "all" || (origin === "world") === !!r.w);
 
@@ -40,8 +39,8 @@ function Library({ initialDiet }: { initialDiet: Diet }) {
       </div>
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4" role="group" aria-label="Diet">
-        {OPTS.diet.map((o) => (
-          <Pill key={o.v} on={diet === o.v} onClick={() => setDiet(o.v as Diet)}>{o.l}</Pill>
+        {RECIPE_FILTERS.map((o) => (
+          <Pill key={o.v} on={diet === o.v} onClick={() => setDiet(o.v)}>{o.l}</Pill>
         ))}
       </div>
       <div className="no-scrollbar -mx-4 -mt-1 flex items-center gap-2 overflow-x-auto px-4">
@@ -58,7 +57,7 @@ function Library({ initialDiet }: { initialDiet: Diet }) {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {list.map((r, i) => {
             const [eLabel, eLook] = EFFORT_LOOK[effort(r.m)];
-            const veg = r.ok.includes("veg") || r.ok.includes("vegan");
+            const veg = recipeKind(r) === "veg";
             return (
               <li key={r.n}>
                 <Link href={`/recipes/${recipeId(r)}`} className="group block h-full overflow-hidden rounded-3xl bg-surface shadow-soft transition hover:-translate-y-0.5">
