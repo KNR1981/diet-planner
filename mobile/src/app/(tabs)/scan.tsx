@@ -178,12 +178,12 @@ function ResultCard({ r, diet }: { r: ScanResult; diet: Diet }) {
 
           <View>
             {ai.map((x, i) => (
-              <ItemRow key={`ai${i}`} first={i === 0} name={x.name} sub={`${x.portion} · ${x.protein} g protein`} kcal={`${x.kcalLow}–${x.kcalHigh}`}>
+              <ItemRow key={`ai${i}`} first={i === 0} name={x.name} sub={`${x.portion} · ${x.protein} g protein`} kcal={`${Math.round(x.kcalLow * mult)}–${Math.round(x.kcalHigh * mult)}`}>
                 <RoundButton icon="close" label={`Remove ${x.name}`} onPress={() => { setAi((a) => a.filter((_, j) => j !== i)); setAdded(false); }} />
               </ItemRow>
             ))}
             {picked.map(({ d, item }, i) => (
-              <ItemRow key={d.id} first={!ai.length && i === 0} name={d.n} sub={`${item.portion} · ${item.protein} g protein`} kcal={String(item.kcalLow)}>
+              <ItemRow key={d.id} first={!ai.length && i === 0} name={d.n} sub={`${item.portion} · ${item.protein} g protein`} kcal={String(Math.round(item.kcalLow * mult))}>
                 <RoundButton icon="remove" label={`One less ${d.n}`} onPress={() => step(d.id, -1)} />
                 <RoundButton icon="add" label={`One more ${d.n}`} onPress={() => step(d.id, 1)} />
               </ItemRow>

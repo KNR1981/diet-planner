@@ -179,7 +179,7 @@ function ResultCard({ r, example, diet }: { r: ScanResult; example: boolean; die
                   <b className="font-semibold">{x.name}</b>
                   <span className="block text-sm text-mut">{x.portion} · P {x.protein} · C {x.carbs} · F {x.fat} g</span>
                 </span>
-                <span className="whitespace-nowrap text-right font-semibold">{x.kcalLow}–{x.kcalHigh}<span className="block text-xs font-normal text-mut">kcal</span></span>
+                <span className="whitespace-nowrap text-right font-semibold">{Math.round(x.kcalLow * mult)}–{Math.round(x.kcalHigh * mult)}<span className="block text-xs font-normal text-mut">kcal</span></span>
                 {example ? null : (
                   <button type="button" aria-label={`Remove ${x.name}`} className="grid size-11 flex-none place-items-center rounded-full text-mut hover:bg-card hover:text-ink"
                     onClick={() => { setAi((a) => a.filter((_, j) => j !== i)); changed(); }}>
@@ -195,7 +195,7 @@ function ResultCard({ r, example, diet }: { r: ScanResult; example: boolean; die
                   <b className="font-semibold">{d.n}</b>
                   <span className="block text-sm text-mut">{item.portion} · P {item.protein} · C {item.carbs} · F {item.fat} g</span>
                 </span>
-                <span className="whitespace-nowrap text-right font-semibold">{item.kcalLow}<span className="block text-xs font-normal text-mut">kcal</span></span>
+                <span className="whitespace-nowrap text-right font-semibold">{Math.round(item.kcalLow * mult)}<span className="block text-xs font-normal text-mut">kcal</span></span>
                 <Stepper n={picks[d.id]} name={d.n} onStep={(by) => step(d.id, by)} />
               </li>
             ))}
