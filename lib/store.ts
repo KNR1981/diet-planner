@@ -52,8 +52,14 @@ export function useStore(): Saved | null {
   return useSyncExternalStore(subscribe, getSnapshot, () => null);
 }
 
-export function update(fn: (s: Saved) => Saved) {
-  const next = fn(getSnapshot());
+/** Changes made on this device (not ones arriving from the account), for syncing. */
+const changeListeners = new Set<() => void>();
+export function onLocalChange(fn: () => void) {
+  changeListeners.add(fn);
+  return () => void changeListeners.delete(fn);
+}
+
+function save(next: Saved) {
   const keys = Object.keys(next.days).sort();
   while (keys.length > KEEP_DAYS) delete next.days[keys.shift()!];
   cache = { ...next };
@@ -64,6 +70,18 @@ export function update(fn: (s: Saved) => Saved) {
   }
   listeners.forEach((l) => l());
 }
+
+export function update(fn: (s: Saved) => Saved) {
+  save(fn(getSnapshot()));
+  changeListeners.forEach((l) => l());
+}
+
+/** The current data, for syncing. */
+export const readSaved = (): Saved => getSnapshot();
+/** Replace everything with the account's copy (does not count as a local change). */
+export const replaceSaved = (next: Saved) => save(structuredClone(next));
+/** Forget this device's copy, e.g. on signing out. */
+export const clearSaved = () => save({ profile: null, days: {} });
 
 export function todayKey(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

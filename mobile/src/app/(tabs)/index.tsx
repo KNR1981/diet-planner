@@ -40,6 +40,10 @@ function Today({ p, day }: { p: Profile; day: DayLog }) {
           <T kind="small" style={{ fontFamily: font.textSemi }}>Day {n} of {total} · {label("diet", p.diet)}</T>
           <T kind="h1" style={{ marginTop: 2 }}>{greeting()}</T>
         </View>
+        <Pressable accessibilityRole="button" accessibilityLabel="My account" onPress={() => router.push("/account")}
+          style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: t.tintLeaf, alignItems: "center", justifyContent: "center", marginRight: 8, opacity: pressed ? 0.7 : 1 })}>
+          <Ionicons name="person-outline" size={21} color={t.leaf} />
+        </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel="Edit my setup" onPress={() => router.push("/onboarding")}
           style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: t.tintLeaf, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.7 : 1 })}>
           <Ionicons name="settings-outline" size={21} color={t.leaf} />

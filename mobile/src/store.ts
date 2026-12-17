@@ -42,8 +42,14 @@ export function useStore(): Saved | null {
   return useSyncExternalStore(subscribe, () => cache, () => null);
 }
 
-export function update(fn: (s: Saved) => Saved) {
-  const next = fn(cache ?? { profile: null, days: {} });
+/** Changes made on this phone (not ones arriving from the account), for syncing. */
+const changeListeners = new Set<() => void>();
+export function onLocalChange(fn: () => void) {
+  changeListeners.add(fn);
+  return () => void changeListeners.delete(fn);
+}
+
+function save(next: Saved) {
   const keys = Object.keys(next.days).sort();
   while (keys.length > KEEP_DAYS) delete next.days[keys.shift()!];
   cache = { ...next };
@@ -52,6 +58,25 @@ export function update(fn: (s: Saved) => Saved) {
     /* storage full: keep working in memory */
   });
 }
+
+export function update(fn: (s: Saved) => Saved) {
+  save(fn(cache ?? { profile: null, days: {} }));
+  changeListeners.forEach((l) => l());
+}
+
+/** Resolves once the saved data has been read from the phone. */
+export function ready(): Promise<void> {
+  if (cache) return Promise.resolve();
+  load();
+  return loading!.then(() => undefined);
+}
+
+/** The current data, for syncing. */
+export const readSaved = (): Saved => cache ?? { profile: null, days: {} };
+/** Replace everything with the account's copy (does not count as a local change). */
+export const replaceSaved = (next: Saved) => save(clone(next));
+/** Forget this phone's copy, e.g. on signing out. */
+export const clearSaved = () => save({ profile: null, days: {} });
 
 /** Deep copy of plain saved data. */
 export const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));

@@ -32,7 +32,8 @@
           "cameraPermission": "Diet Planner uses the camera to photograph your food and estimate its calories.",
           "photosPermission": "Diet Planner opens your photos so you can pick a food photo to check."
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

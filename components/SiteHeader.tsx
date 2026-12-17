@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { label } from "@/lib/options";
 import { useStore } from "@/lib/store";
+import { useAuth } from "./AuthProvider";
 import { Icon, Logo, type IconName } from "./Icon";
 
 const TABS: { href: string; l: string; s?: string; icon: IconName; desktopOnly?: boolean }[] = [
@@ -21,6 +22,7 @@ const isOn = (path: string, href: string) => path === href || path.startsWith(`$
 export function SiteHeader() {
   const path = usePathname();
   const p = useStore()?.profile;
+  const signedIn = useAuth().status === "signed_in";
   return (
     <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
@@ -48,6 +50,12 @@ export function SiteHeader() {
           <Link href="/onboarding" aria-label="Edit my setup" className="flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-tint-leaf px-3 text-[13px] font-semibold text-leaf md:hidden">
             {label("diet", p.diet)}
             <Icon name="setup" className="size-4" />
+          </Link>
+        ) : null}
+        {signedIn ? (
+          <Link href="/account" aria-label="My account" aria-current={isOn(path, "/account") ? "page" : undefined}
+            className="grid size-10 flex-none place-items-center rounded-full bg-tint-leaf text-leaf transition hover:brightness-95">
+            <Icon name="user" className="size-5" />
           </Link>
         ) : null}
       </div>

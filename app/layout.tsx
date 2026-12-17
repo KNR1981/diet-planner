@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import Link from "next/link";
+import { AuthProvider } from "@/components/AuthProvider";
 import { BottomNav, SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${inter.variable} ${outfit.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans text-base leading-relaxed">
+        <AuthProvider>
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-10 pt-6">{children}</main>
         <footer className="pb-24 md:pb-0">
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <BottomNav />
+        </AuthProvider>
       </body>
     </html>
   );

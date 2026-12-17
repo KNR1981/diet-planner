@@ -9,6 +9,7 @@ import { Icon } from "@/components/Icon";
 import { isLosing, projectedLossKg, targets, validateBody } from "@/lib/nutrition";
 import { allowProtein, label, OPTS, proteinTag, type Opt } from "@/lib/options";
 import { todayKey, update, useStore } from "@/lib/store";
+import { useAccountGate } from "@/lib/useProfile";
 import type { Profile } from "@/lib/types";
 
 type Draft = Omit<Profile, "age" | "h" | "w"> & { age: string; h: string; w: string; shops: string[]; fruit: string[] };
@@ -41,8 +42,9 @@ const SHOP_COLOUR: Record<string, string> = {
 };
 
 export default function OnboardingPage() {
+  const ok = useAccountGate();
   const s = useStore();
-  if (!s) return <p className="py-16 text-center text-mut">Loading…</p>;
+  if (!s || !ok) return <p className="py-16 text-center text-mut">Loading…</p>;
   return <Wizard existing={s.profile} />;
 }
 

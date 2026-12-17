@@ -2,6 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Redirect, Tabs } from "expo-router";
 import type { ComponentProps } from "react";
 import { ActivityIndicator, View, type ColorValue } from "react-native";
+import { useAuth } from "../../auth";
 import { useStore } from "../../store";
 import { font, useTheme } from "../../ui/theme";
 
@@ -12,8 +13,13 @@ const icon = (on: IconName, off: IconName) => ({ color, focused, size }: { color
 export default function TabsLayout() {
   const t = useTheme();
   const s = useStore();
+  const a = useAuth();
 
-  if (!s) {
+  // Signed out, or not yet agreed to the privacy notice: sign in first.
+  if (a.status === "signed_out" || (a.status === "signed_in" && a.accountReady && !a.account?.consentAt)) return <Redirect href="/login" />;
+  const waiting = a.status !== "off" && !(a.status === "signed_in" && a.account?.consentAt && a.synced);
+
+  if (!s || waiting) {
     return (
       <View style={{ flex: 1, backgroundColor: t.bg, alignItems: "center", justifyContent: "center" }}>
         <ActivityIndicator color={t.leaf} />
