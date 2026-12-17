@@ -69,7 +69,18 @@ export const EXAMPLE_RESULT: ScanResult = {
   note: "Chutney and any ghee on top can change this a lot.",
 };
 
-export type ScanError = "not_connected" | "not_food" | "failed";
+export type ScanError = "not_connected" | "not_food" | "limit" | "failed";
+
+/** Shown when a photo can't be checked; every case offers picking dishes by hand. */
+export const SCAN_MESSAGES: Record<ScanError, string> = {
+  not_connected: "Photo checking isn't set up on the laptop yet. Pick what's on your plate below instead.",
+  not_food: "I couldn't see any food in this photo. Try again from above, or pick what's on your plate below.",
+  limit: "Today's free photo checks are used up. Pick what's on your plate below; it works the same.",
+  failed: "Something went wrong checking this photo. Pick what's on your plate below, or try again.",
+};
+
+/** An empty result to fill by hand from the dish list. */
+export const EMPTY_RESULT: ScanResult = { items: [], confidence: "high", note: "" };
 export type ScanOutcome = { result: ScanResult } | { error: ScanError };
 
 /** Longest side of the photo sent for checking: enough detail, small upload. */
@@ -89,7 +100,7 @@ export async function requestScan(base: string, data: string, mediaType = "image
     const body = await res.json().catch(() => null);
     if (res.ok && body?.result && Array.isArray(body.result.items)) return { result: body.result as ScanResult };
     const e = body?.error;
-    return { error: e === "not_connected" || e === "not_food" ? e : "failed" };
+    return { error: e === "not_connected" || e === "not_food" || e === "limit" ? e : "failed" };
   } catch {
     return { error: "failed" };
   }

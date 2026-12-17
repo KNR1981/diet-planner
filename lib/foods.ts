@@ -84,6 +84,9 @@ export const FOODS = {
   tortilla: plant(9.5, 40.0, 7.5, 7.0, { ...grain("roti"), avoid: ["gluten"] }), // wholewheat
   pita: plant(9.8, 47.0, 2.6, 7.4, { ...grain("bread"), avoid: ["gluten"] }),
   makhana: plant(9.7, 74.0, 0.1, 3.0),
+  rava: plant(12.7, 68.9, 1.1, 3.9, { avoid: ["gluten"] }), // semolina (suji)
+  maida: plant(10.3, 73.6, 1.0, 2.7, { avoid: ["gluten"] }),
+  sugar: plant(0, 99.8, 0, 0),
 
   // Fats, nuts and seeds
   oil: plant(0, 0, 100, 0), // one tsp ≈ 5 g
@@ -130,6 +133,8 @@ export const FOODS = {
   brinjal: plant(1.0, 3.0, 0.2, 3.0),
   zucchini: plant(1.2, 2.1, 0.3, 1.0, veg("zucchini")),
   sweetPotato: plant(1.6, 17.1, 0.1, 3.0, { ...veg("sweet potato"), root: true }),
+  potato: plant(1.9, 15.4, 0.1, 2.1, { root: true }),
+  okra: plant(1.9, 4.3, 0.2, 3.2, veg("okra")),
 
   // Fruit
   banana: plant(1.1, 20.0, 0.3, 2.6, fruit("banana")),
