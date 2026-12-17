@@ -1,0 +1,672 @@
+[
+    {
+        "slug":  "idli",
+        "src":  "/food/idli.webp",
+        "width":  960,
+        "height":  1003,
+        "title":  "Idly",
+        "page":  "https://commons.wikimedia.org/wiki/File:%22Idly%22.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Thamizhpparithi Maari"
+    },
+    {
+        "slug":  "dosa",
+        "src":  "/food/dosa.webp",
+        "width":  960,
+        "height":  1280,
+        "title":  "A Crispy Dosa",
+        "page":  "https://commons.wikimedia.org/wiki/File:A_Crispy_Dosa.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Smart Specky"
+    },
+    {
+        "slug":  "poha",
+        "src":  "/food/poha.webp",
+        "width":  960,
+        "height":  632,
+        "title":  "Aloo Poha",
+        "page":  "https://commons.wikimedia.org/wiki/File:Aloo_Poha.JPG",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Abhishek Rao"
+    },
+    {
+        "slug":  "upma",
+        "src":  "/food/upma.webp",
+        "width":  960,
+        "height":  638,
+        "title":  "Bowl of delicious upma (6005013773)",
+        "page":  "https://commons.wikimedia.org/wiki/File:Bowl_of_delicious_upma_(6005013773).jpg",
+        "license":  "CC BY 2.0",
+        "artist":  "Upendra Kanda"
+    },
+    {
+        "slug":  "pongal",
+        "src":  "/food/pongal.webp",
+        "width":  960,
+        "height":  540,
+        "title":  "Aesthetic Ven Pongal",
+        "page":  "https://commons.wikimedia.org/wiki/File:Aesthetic_Ven_Pongal.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Thamizhpparithi Maari"
+    },
+    {
+        "slug":  "pesarattu",
+        "src":  "/food/pesarattu.webp",
+        "width":  960,
+        "height":  638,
+        "title":  "Grean gram dosa",
+        "page":  "https://commons.wikimedia.org/wiki/File:Grean_gram_dosa.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Radhikamprabhu82"
+    },
+    {
+        "slug":  "biryani",
+        "src":  "/food/biryani.webp",
+        "width":  960,
+        "height":  617,
+        "title":  "Hyderabadi Dum Biryani",
+        "page":  "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Mahi Tatavarty"
+    },
+    {
+        "slug":  "curd-rice",
+        "src":  "/food/curd-rice.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Cool and Colorful - Curd Rice",
+        "page":  "https://commons.wikimedia.org/wiki/File:Cool_and_Colorful_-_Curd_Rice.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Mohammed Muzammil"
+    },
+    {
+        "slug":  "sambar",
+        "src":  "/food/sambar.webp",
+        "width":  960,
+        "height":  480,
+        "title":  "IMG-20210314-WA0010",
+        "page":  "https://commons.wikimedia.org/wiki/File:IMG-20210314-WA0010.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Lakshmi Ballu"
+    },
+    {
+        "slug":  "rasam",
+        "src":  "/food/rasam.webp",
+        "width":  960,
+        "height":  803,
+        "title":  "Curry Bowl with Hot Rasam in middle",
+        "page":  "https://commons.wikimedia.org/wiki/File:Curry_Bowl_with_Hot_Rasam_in_middle.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Anuradhayeluri"
+    },
+    {
+        "slug":  "chole",
+        "src":  "/food/chole.webp",
+        "width":  960,
+        "height":  794,
+        "title":  "Black channa and luchi Rayagada Odisha 08",
+        "page":  "https://commons.wikimedia.org/wiki/File:Black_channa_and_luchi_Rayagada_Odisha_08.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Lopanayak"
+    },
+    {
+        "slug":  "chicken-tikka",
+        "src":  "/food/chicken-tikka.webp",
+        "width":  960,
+        "height":  583,
+        "title":  "Assortit Indi",
+        "page":  "https://commons.wikimedia.org/wiki/File:Assortit_Indi.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Francesc Fort"
+    },
+    {
+        "slug":  "tandoori-chicken",
+        "src":  "/food/tandoori-chicken.webp",
+        "width":  960,
+        "height":  640,
+        "title":  "A piece of a tandoori chicken",
+        "page":  "https://commons.wikimedia.org/wiki/File:A_piece_of_a_tandoori_chicken.JPG",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Bihans91"
+    },
+    {
+        "slug":  "egg-curry",
+        "src":  "/food/egg-curry.webp",
+        "width":  960,
+        "height":  701,
+        "title":  "Egg curry pic",
+        "page":  "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Ekabhishek"
+    },
+    {
+        "slug":  "omelette",
+        "src":  "/food/omelette.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "06211jfPulilan Calumpit Bulacan Roadfvf 01",
+        "page":  "https://commons.wikimedia.org/wiki/File:06211jfPulilan_Calumpit_Bulacan_Roadfvf_01.JPG",
+        "license":  "Public domain",
+        "artist":  "Judgefloro"
+    },
+    {
+        "slug":  "paratha",
+        "src":  "/food/paratha.webp",
+        "width":  960,
+        "height":  781,
+        "title":  "Amazing Aloo Paratha and Lovely Lassi",
+        "page":  "https://commons.wikimedia.org/wiki/File:%22Amazing_Aloo_Paratha_and_Lovely_Lassi%22.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Mahi Tatavarty"
+    },
+    {
+        "slug":  "thali",
+        "src":  "/food/thali.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "\u00275\u0027 A vegetarian thali, traditional style of serving a meal in India",
+        "page":  "https://commons.wikimedia.org/wiki/File:%275%27_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg",
+        "license":  "CC BY-SA 2.0",
+        "artist":  "Ankur P"
+    },
+    {
+        "slug":  "salad",
+        "src":  "/food/salad.webp",
+        "width":  960,
+        "height":  962,
+        "title":  "Kachumber Salad",
+        "page":  "https://commons.wikimedia.org/wiki/File:Kachumber_Salad.JPG",
+        "license":  "CC0",
+        "artist":  "Miansari66"
+    },
+    {
+        "slug":  "fruit-bowl",
+        "src":  "/food/fruit-bowl.webp",
+        "width":  960,
+        "height":  1280,
+        "title":  "A big bowl of Fruits Salad 01",
+        "page":  "https://commons.wikimedia.org/wiki/File:A_big_bowl_of_Fruits_Salad_01.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Halima Waziri"
+    },
+    {
+        "slug":  "oatmeal",
+        "src":  "/food/oatmeal.webp",
+        "width":  960,
+        "height":  1719,
+        "title":  "Fruit and Honey French Oatmeal 2",
+        "page":  "https://commons.wikimedia.org/wiki/File:Fruit_and_Honey_French_Oatmeal_2.jpg",
+        "license":  "CC0",
+        "artist":  "Bajinra"
+    },
+    {
+        "slug":  "mutton-curry",
+        "src":  "/food/mutton-curry.webp",
+        "width":  960,
+        "height":  719,
+        "title":  "Chapati and mutton curry",
+        "page":  "https://commons.wikimedia.org/wiki/File:Chapati_and_mutton_curry.JPG",
+        "license":  "CC BY-SA 3.0",
+        "artist":  "Hintha"
+    },
+    {
+        "slug":  "palak-paneer",
+        "src":  "/food/palak-paneer.webp",
+        "width":  960,
+        "height":  651,
+        "title":  "Cottage cheese in spinach gravy(palak paneer)",
+        "page":  "https://commons.wikimedia.org/wiki/File:Cottage_cheese_in_spinach_gravy(palak_paneer).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Radhikamprabhu82"
+    },
+    {
+        "slug":  "paneer-tikka",
+        "src":  "/food/paneer-tikka.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Bawarchi Paneer Tikka",
+        "page":  "https://commons.wikimedia.org/wiki/File:Bawarchi_Paneer_Tikka.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "SuVaM Epicure"
+    },
+    {
+        "slug":  "dal-tadka",
+        "src":  "/food/dal-tadka.webp",
+        "width":  960,
+        "height":  636,
+        "title":  "Daal after Tadka Pulse Soup India",
+        "page":  "https://commons.wikimedia.org/wiki/File:Daal_after_Tadka_Pulse_Soup_India.jpg",
+        "license":  "CC BY-SA 2.0",
+        "artist":  "aimee rivers"
+    },
+    {
+        "slug":  "rajma-rice",
+        "src":  "/food/rajma-rice.webp",
+        "width":  960,
+        "height":  636,
+        "title":  "A North-Indian Dinner",
+        "page":  "https://commons.wikimedia.org/wiki/File:A_North-Indian_Dinner.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Tgatwork"
+    },
+    {
+        "slug":  "chicken-curry",
+        "src":  "/food/chicken-curry.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Aappam with chicken curry with coconut milk",
+        "page":  "https://commons.wikimedia.org/wiki/File:Aappam_with_chicken_curry_with_coconut_milk.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Mrs.bhaskaran"
+    },
+    {
+        "slug":  "jowar-roti",
+        "src":  "/food/jowar-roti.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Bhaji-Bhakari",
+        "page":  "https://commons.wikimedia.org/wiki/File:Bhaji-Bhakari.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Rajendra prabhune"
+    },
+    {
+        "slug":  "phulka",
+        "src":  "/food/phulka.webp",
+        "width":  960,
+        "height":  643,
+        "title":  "2 Chapati warm and ready to be eaten",
+        "page":  "https://commons.wikimedia.org/wiki/File:2_Chapati_warm_and_ready_to_be_eaten.jpg",
+        "license":  "CC BY-SA 2.0",
+        "artist":  "KittyKaht from Hong Kong, Hong Kong"
+    },
+    {
+        "slug":  "sprouts-chaat",
+        "src":  "/food/sprouts-chaat.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "A Maharashtrian\u0027s everyday snack",
+        "page":  "https://commons.wikimedia.org/wiki/File:A_Maharashtrian%27s_everyday_snack.JPG",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "pkukde"
+    },
+    {
+        "slug":  "moong-chilla",
+        "src":  "/food/moong-chilla.webp",
+        "width":  960,
+        "height":  632,
+        "title":  "Besan chilla",
+        "page":  "https://commons.wikimedia.org/wiki/File:Besan_chilla.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Patelaahil"
+    },
+    {
+        "slug":  "ragi-dosa",
+        "src":  "/food/ragi-dosa.webp",
+        "width":  960,
+        "height":  1440,
+        "title":  "Ragi dosa",
+        "page":  "https://commons.wikimedia.org/wiki/File:Ragi_dosa.JPG",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Nithyasrm"
+    },
+    {
+        "slug":  "egg-bhurji",
+        "src":  "/food/egg-bhurji.webp",
+        "width":  960,
+        "height":  842,
+        "title":  "Anda bujiya",
+        "page":  "https://commons.wikimedia.org/wiki/File:Anda_bujiya.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Sai sudheer kumar"
+    },
+    {
+        "slug":  "paneer-bhurji",
+        "src":  "/food/paneer-bhurji.webp",
+        "width":  960,
+        "height":  1280,
+        "title":  "Homemade Paneer Bhurji",
+        "page":  "https://commons.wikimedia.org/wiki/File:Homemade_Paneer_Bhurji.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Maskaravivek"
+    },
+    {
+        "slug":  "dal-rice",
+        "src":  "/food/dal-rice.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Dal Bhat Tarkari 2",
+        "page":  "https://commons.wikimedia.org/wiki/File:Dal_Bhat_Tarkari_2.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Gaurav Dhwaj Khadka"
+    },
+    {
+        "slug":  "buttermilk",
+        "src":  "/food/buttermilk.webp",
+        "width":  960,
+        "height":  1161,
+        "title":  "Buttermilk glass (cropped)",
+        "page":  "https://commons.wikimedia.org/wiki/File:Buttermilk_glass_(cropped).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Dr. Satish Upalkar"
+    },
+    {
+        "slug":  "smoothie",
+        "src":  "/food/smoothie.webp",
+        "width":  960,
+        "height":  1280,
+        "title":  "Mango Banana Smoothie",
+        "page":  "https://commons.wikimedia.org/wiki/File:Mango_Banana_Smoothie.jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Irma Sakul"
+    },
+    {
+        "slug":  "greek-yogurt",
+        "src":  "/food/greek-yogurt.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Curd in steel bowl",
+        "page":  "https://commons.wikimedia.org/wiki/File:Curd_in_steel_bowl.jpg",
+        "license":  "CC BY-SA 3.0",
+        "artist":  "Netha Hussain"
+    },
+    {
+        "slug":  "tofu-stirfry",
+        "src":  "/food/tofu-stirfry.webp",
+        "width":  960,
+        "height":  960,
+        "title":  "Tofu Scramble in New Orleans",
+        "page":  "https://commons.wikimedia.org/wiki/File:Tofu_Scramble_in_New_Orleans.jpg",
+        "license":  "CC BY 2.0",
+        "artist":  "Bart Everson"
+    },
+    {
+        "slug":  "grilled-fish",
+        "src":  "/food/grilled-fish.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "15 - ITALY - grill salmon with lattuce",
+        "page":  "https://commons.wikimedia.org/wiki/File:%2215_-_ITALY_-_grill_salmon_with_lattuce.jpg",
+        "license":  "CC BY-SA 3.0 it",
+        "artist":  "Pava"
+    },
+    {
+        "slug":  "sandwich",
+        "src":  "/food/sandwich.webp",
+        "width":  960,
+        "height":  639,
+        "title":  "2016 Bandauftritt(2)",
+        "page":  "https://commons.wikimedia.org/wiki/File:2016_Bandauftritt(2).jpg",
+        "license":  "CC BY-SA 4.0",
+        "artist":  "Evangelische Dekanatsjugend Neustadt Aisch"
+    },
+    {
+        "slug":  "shakshuka",
+        "src":  "/food/shakshuka.webp",
+        "width":  960,
+        "height":  1440,
+        "title":  "A skillet with eggs and tomatoes",
+        "page":  "https://unsplash.com/photos/aDccXHMCH2c",
+        "license":  "Unsplash License",
+        "artist":  "Alex Bayev"
+    },
+    {
+        "slug":  "burrito-bowl",
+        "src":  "/food/burrito-bowl.webp",
+        "width":  960,
+        "height":  640,
+        "title":  "A plate of chicken, black beans, corn and salsa",
+        "page":  "https://unsplash.com/photos/cIXQYJ8V0Gw",
+        "license":  "Unsplash License",
+        "artist":  "AnaCristina Smith"
+    },
+    {
+        "slug":  "greek-salad",
+        "src":  "/food/greek-salad.webp",
+        "width":  960,
+        "height":  640,
+        "title":  "A Greek salad with feta, olives and cucumbers",
+        "page":  "https://unsplash.com/photos/25SHQMgsWEQ",
+        "license":  "Unsplash License",
+        "artist":  "Shoeib Abolhassani"
+    },
+    {
+        "slug":  "teriyaki-tofu",
+        "src":  "/food/teriyaki-tofu.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Bowl of tofu, corn, broccoli and carrots",
+        "page":  "https://unsplash.com/photos/_VWg1YZNDnM",
+        "license":  "Unsplash License",
+        "artist":  "XinYing Lin"
+    },
+    {
+        "slug":  "pesto-pasta",
+        "src":  "/food/pesto-pasta.webp",
+        "width":  960,
+        "height":  768,
+        "title":  "A plate of pasta with pesto",
+        "page":  "https://unsplash.com/photos/5gC2YqMvV2g",
+        "license":  "Unsplash License",
+        "artist":  "amin ramezani"
+    },
+    {
+        "slug":  "green-curry",
+        "src":  "/food/green-curry.webp",
+        "width":  960,
+        "height":  1438,
+        "title":  "A green curry with mushrooms and chilli",
+        "page":  "https://unsplash.com/photos/rhR7wf0aH28",
+        "license":  "Unsplash License",
+        "artist":  "Diego Arenas de Rodrigo"
+    },
+    {
+        "slug":  "overnight-oats",
+        "src":  "/food/overnight-oats.webp",
+        "width":  960,
+        "height":  1440,
+        "title":  "Bowl of oatmeal with fruit and peanut butter",
+        "page":  "https://unsplash.com/photos/6UhG-TExmms",
+        "license":  "Unsplash License",
+        "artist":  "Esra Afşar"
+    },
+    {
+        "slug":  "chicken-stirfry",
+        "src":  "/food/chicken-stirfry.webp",
+        "width":  960,
+        "height":  960,
+        "title":  "Vegetable dish in a black pan",
+        "page":  "https://unsplash.com/photos/w3awZjfVa6w",
+        "license":  "Unsplash License",
+        "artist":  "Carlos Fernández"
+    },
+    {
+        "slug":  "falafel-wrap",
+        "src":  "/food/falafel-wrap.webp",
+        "width":  960,
+        "height":  1200,
+        "title":  "Wraps on a wooden board",
+        "page":  "https://unsplash.com/photos/Spp1G283dow",
+        "license":  "Unsplash License",
+        "artist":  "Max Griss"
+    },
+    {
+        "slug":  "fried-rice",
+        "src":  "/food/fried-rice.webp",
+        "width":  960,
+        "height":  768,
+        "title":  "Fried rice with peas and carrots",
+        "page":  "https://unsplash.com/photos/rQX9eVpSFz8",
+        "license":  "Unsplash License",
+        "artist":  "Christopher Alvarenga"
+    },
+    {
+        "slug":  "lemon-fish",
+        "src":  "/food/lemon-fish.webp",
+        "width":  960,
+        "height":  720,
+        "title":  "Roasted fish with lemon and grilled vegetables",
+        "page":  "https://unsplash.com/photos/NVU_VahaCVU",
+        "license":  "Unsplash License",
+        "artist":  "Neil Marshall"
+    },
+    {
+        "slug":  "quesadilla",
+        "src":  "/food/quesadilla.webp",
+        "width":  960,
+        "height":  1280,
+        "title":  "A quesadilla cut in half",
+        "page":  "https://unsplash.com/photos/NTZpME8URX8",
+        "license":  "Unsplash License",
+        "artist":  "Abdullah Guc"
+    },
+    {
+        "slug":  "minestrone",
+        "src":  "/food/minestrone.webp",
+        "width":  960,
+        "height":  1439,
+        "title":  "Soup in a white bowl",
+        "page":  "https://unsplash.com/photos/5eROVOJW2bA",
+        "license":  "Unsplash License",
+        "artist":  "Nathan Dumlao"
+    },
+    {
+        "slug":  "veg-omelette",
+        "src":  "/food/veg-omelette.webp",
+        "width":  960,
+        "height":  639,
+        "title":  "Omelette with salad and toast",
+        "page":  "https://unsplash.com/photos/TpdD-DDOF6Q",
+        "license":  "Unsplash License",
+        "artist":  "Amin Zabardast"
+    },
+    {
+        "slug":  "parfait",
+        "src":  "/food/parfait.webp",
+        "width":  960,
+        "height":  540,
+        "title":  "A layered parfait with yogurt, strawberries and granola",
+        "page":  "https://unsplash.com/photos/cX8xL_U3xVA",
+        "license":  "Unsplash License",
+        "artist":  "Cristian Guillen"
+    },
+    {
+        "slug":  "u-thali1",
+        "src":  "/food/u-thali1.webp",
+        "width":  1200,
+        "height":  900,
+        "title":  "Indian thali with side dishes",
+        "page":  "https://unsplash.com/photos/gep3f7NQzZY",
+        "license":  "Unsplash License",
+        "artist":  "Zoshua Colah"
+    },
+    {
+        "slug":  "u-thali2",
+        "src":  "/food/u-thali2.webp",
+        "width":  1200,
+        "height":  900,
+        "title":  "A silver plate with rice and dishes",
+        "page":  "https://unsplash.com/photos/dncjnYtmWHo",
+        "license":  "Unsplash License",
+        "artist":  "Zoshua Colah"
+    },
+    {
+        "slug":  "u-dosa1",
+        "src":  "/food/u-dosa1.webp",
+        "width":  1200,
+        "height":  800,
+        "title":  "Dosa with masala and chutney",
+        "page":  "https://unsplash.com/photos/5oF7d_hPJG4",
+        "license":  "Unsplash License",
+        "artist":  "Paul"
+    },
+    {
+        "slug":  "u-dosa2",
+        "src":  "/food/u-dosa2.webp",
+        "width":  1200,
+        "height":  1495,
+        "title":  "Dosa with chutneys",
+        "page":  "https://unsplash.com/photos/JJhZ34RRyfk",
+        "license":  "Unsplash License",
+        "artist":  "Pavan Reddy"
+    },
+    {
+        "slug":  "u-idli2",
+        "src":  "/food/u-idli2.webp",
+        "width":  1200,
+        "height":  800,
+        "title":  "Idli and sambar with coffee",
+        "page":  "https://unsplash.com/photos/SoXHSiyWNKQ",
+        "license":  "Unsplash License",
+        "artist":  "Mayur Roxan"
+    },
+    {
+        "slug":  "u-dal1",
+        "src":  "/food/u-dal1.webp",
+        "width":  1200,
+        "height":  900,
+        "title":  "A bowl of yellow dal with bread",
+        "page":  "https://unsplash.com/photos/O_MFjbig3hA",
+        "license":  "Unsplash License",
+        "artist":  "Anil Sharma"
+    },
+    {
+        "slug":  "u-chole",
+        "src":  "/food/u-chole.webp",
+        "width":  1200,
+        "height":  1600,
+        "title":  "Chana masala with bhatura",
+        "page":  "https://unsplash.com/photos/Idh9dnG2v8w",
+        "license":  "Unsplash License",
+        "artist":  "Zoshua Colah"
+    },
+    {
+        "slug":  "u-chaat",
+        "src":  "/food/u-chaat.webp",
+        "width":  1200,
+        "height":  1600,
+        "title":  "Chana chaat in a leaf bowl",
+        "page":  "https://unsplash.com/photos/_JvzS0ZX17Q",
+        "license":  "Unsplash License",
+        "artist":  "Zoshua Colah"
+    },
+    {
+        "slug":  "u-poha",
+        "src":  "/food/u-poha.webp",
+        "width":  1200,
+        "height":  1555,
+        "title":  "Poha with peanuts and lime",
+        "page":  "https://unsplash.com/photos/_yxndM0wO8c",
+        "license":  "Unsplash License",
+        "artist":  "Zoshua Colah"
+    },
+    {
+        "slug":  "u-chicken",
+        "src":  "/food/u-chicken.webp",
+        "width":  1200,
+        "height":  960,
+        "title":  "Chicken curry in a white bowl",
+        "page":  "https://unsplash.com/photos/VtNLbOAeO68",
+        "license":  "Unsplash License",
+        "artist":  "Kalindu Waranga"
+    },
+    {
+        "slug":  "u-bowls",
+        "src":  "/food/u-bowls.webp",
+        "width":  1200,
+        "height":  801,
+        "title":  "Three bowls of Indian food",
+        "page":  "https://unsplash.com/photos/aq8v45EwCa0",
+        "license":  "Unsplash License",
+        "artist":  "Chetanya Sharma"
+    },
+    {
+        "slug":  "u-salad",
+        "src":  "/food/u-salad.webp",
+        "width":  1200,
+        "height":  1800,
+        "title":  "A salad with lettuce, carrots and cucumber",
+        "page":  "https://unsplash.com/photos/RfZ33nZUekw",
+        "license":  "Unsplash License",
+        "artist":  "Emma Miller"
+    }
+]

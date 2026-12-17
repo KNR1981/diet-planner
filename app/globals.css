@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+ * Warm, appetising palette: cream page, white cards, deep leaf green brand,
+ * turmeric and tomato accents. Chart colours (--leaf, --grain, --prot) keep
+ * their meaning everywhere: vegetables, grains, protein.
+ */
+:root {
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --ink: #1f1b16;
+  --mut: #6e655b;
+  --card: #f5efe5;
+  --line: #ece3d5;
+  --leaf: #2f7d4f;
+  --deep: #17432a;
+  --grain: #d8901c;
+  --prot: #d9503a;
+  --btn: #1f5c38;
+  --btn-ink: #ffffff;
+  --tint-leaf: #e6f2e9;
+  --tint-grain: #fbeed6;
+  --tint-prot: #fbe3dc;
+  --note: #fff3d6;
+  --note-ink: #5a4100;
+  --shadow: 0 1px 2px rgb(60 40 20 / 0.06), 0 8px 24px -8px rgb(60 40 20 / 0.14);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110d;
+    --surface: #1d1914;
+    --ink: #f1ebe2;
+    --mut: #a89d8f;
+    --card: #26211a;
+    --line: #322b22;
+    --leaf: #6cc58b;
+    --deep: #0f2a1a;
+    --grain: #eab155;
+    --prot: #ee7a62;
+    --btn: #7bd39a;
+    --btn-ink: #10170f;
+    --tint-leaf: #1c2d21;
+    --tint-grain: #33281a;
+    --tint-prot: #36201b;
+    --note: #2e2614;
+    --note-ink: #f3dc9e;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-deep: var(--deep);
+  --color-grain: var(--grain);
+  --color-prot: var(--prot);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-tint-leaf: var(--tint-leaf);
+  --color-tint-grain: var(--tint-grain);
+  --color-tint-prot: var(--tint-prot);
+  --color-note: var(--note);
+  --color-note-ink: var(--note-ink);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --shadow-soft: var(--shadow);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--grain);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-btn px-6 font-semibold text-btn-ink shadow-soft transition hover:brightness-110 active:scale-[0.98] disabled:cursor-default disabled:opacity-50 disabled:shadow-none;
+  }
+  .btn-alt {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 font-semibold text-ink transition hover:border-leaf active:scale-[0.98] disabled:cursor-default disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-3xl bg-surface shadow-soft;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-2xl border border-line bg-surface px-4 text-base text-ink transition focus:border-leaf;
+  }
+  .note {
+    @apply rounded-2xl bg-note px-4 py-3 text-sm text-note-ink;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-grain;
+  }
+  .h1 {
+    @apply font-display text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-4xl;
+  }
+  .h2 {
+    @apply font-display text-xl font-semibold tracking-tight;
+  }
+  /* A pill toggle: selected state uses the brand green. */
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-[15px] font-medium text-ink transition hover:border-leaf aria-pressed:border-btn aria-pressed:bg-btn aria-pressed:text-btn-ink;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

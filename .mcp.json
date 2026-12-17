@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fontpool": {
+      "command": "node",
+      "args": [".claude/tools/fontpool/server.mjs"]
+    }
+  }
+}

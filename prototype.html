@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diet planner</title>
+<meta name="claude:search" content="A free diet planning app for Indian home cooking. You pick your goal, diet style, favourite ingredients and plan length, and it builds a full day of meals with ingredients, steps, macros and a grocery list. You can photograph food to estimate calories and protein, log workouts, and see today's calorie balance and estimated fat loss. Green app screens with plate charts, like a meal planner and calorie tracker in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1511);--ink:light-dark(#15201a,#e6eee8);--mut:light-dark(#56645b,#9aa99f);--card:light-dark(#f2f6f1,#162019);--line:light-dark(#d9e3da,#273429);--leaf:light-dark(#2e7a48,#62c483);--deep:light-dark(#1b4a2c,#12301d);--grain:light-dark(#d18f17,#e7b24c);--prot:light-dark(#c4452a,#e66c50);--btn:light-dark(#2e7a48,#6fcf8f);--btnInk:light-dark(#fff,#0e1511)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px}
+button,input,select{font:inherit;font-size:16px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--grain);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mut{color:var(--mut)}.small{font-size:14px}p{margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--deep);color:#eef6f0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-block:22px 10px}
+.hd h1{font-size:clamp(32px,5vw,46px)}#sub{color:#b8d3bf;margin:6px 0 0}
+.pill{border:1px solid #ffffff44;border-radius:99px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:#c9dfcf;min-height:46px;padding:0 14px;font-weight:600;white-space:nowrap}
+.tabs button[aria-current=page]{color:#fff;border-color:#e7b24c}
+</style>
+<header class="top"><div class="wrap hd"><div><h1>Diet planner</h1><p id="sub">Your meals, your plate, your day.</p></div><span id="ai" class="pill">AI: connecting…</span></div>
+<nav class="wrap tabs" id="tabs" hidden><button data-t="today">Today</button><button data-t="plan">Meal plan</button><button data-t="scan">Scan food</button><button data-t="move">Workout</button><button data-t="profile">My setup</button></nav></header>
+
+<main>
+<style>
+.view{padding-block:22px 56px;display:grid;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
+label{display:grid;gap:4px;font-weight:500;font-size:14px}
+input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+h4{margin:22px 0 8px;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:10px}.prog i{display:block;height:100%;width:0;background:var(--grain);transition:width .3s}
+.wiz{max-width:760px;width:100%;justify-self:center}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.tg div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tg b{display:block;font:600 30px/1.1 Outfit,sans-serif}
+.msg{margin:0;padding:10px 14px;border-radius:10px;background:light-dark(#fff3d6,#2a2412)}
+</style>
+<section id="v-setup" class="view wrap" hidden><div class="card wiz">
+<div class="prog"><i id="progbar"></i></div><p class="mut small" id="stepno"></p>
+<div class="step" data-s="0"><h2>About you</h2><p class="mut">Used only to work out your daily calories. For adults 18+. The numbers below are examples — change them to yours.</p>
+<h4>Sex</h4><div class="chips" data-k="sex" data-one></div>
+<div class="grid3"><label>Age<input type="number" id="age" min="18" max="90" inputmode="numeric"></label><label>Height (cm)<input type="number" id="h" min="120" max="230" inputmode="numeric"></label><label>Weight (kg)<input type="number" id="w" min="30" max="250" inputmode="decimal"></label></div>
+<h4>Daily routine (not counting workouts)</h4><div class="chips" data-k="act" data-one></div></div>
+<div class="step" data-s="1"><h2>Your goal</h2><h4>What do you want?</h4><div class="chips" data-k="goal" data-one></div><h4>How many days?</h4><div class="chips" data-k="days" data-one></div></div>
+<div class="step" data-s="2"><h2>Your diet style</h2><h4>Food type</h4><div class="chips" data-k="diet" data-one></div><h4>Cuisine</h4><div class="chips" data-k="cuisine" data-one></div><h4>Plan style</h4><div class="chips" data-k="style" data-one></div></div>
+<div class="step" data-s="3"><h2>What do you like to eat?</h2><p class="mut">Pick everything you have at home or enjoy.</p><h4>Proteins</h4><div class="chips" data-k="prot"></div><h4>Grains</h4><div class="chips" data-k="grain"></div><h4>Vegetables</h4><div class="chips" data-k="veg"></div></div>
+<div class="step" data-s="4"><h2>A few last things</h2><h4>Avoid completely</h4><div class="chips" data-k="avoid"></div><h4>Meals a day</h4><div class="chips" data-k="meals" data-one></div><h4>Cooking time per meal</h4><div class="chips" data-k="cook" data-one></div><h4>Budget</h4><div class="chips" data-k="budget" data-one></div></div>
+<div class="step" data-s="5"><h2>Your daily targets</h2><div id="tsum"></div></div>
+<p id="wiz-msg" class="msg" hidden></p>
+<div class="row"><button class="btn alt" id="back">Back</button><button class="btn" id="next">Next</button></div>
+</div></section>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:680px){.hero{grid-template-columns:1fr}}
+#ring{width:100%;max-width:300px;justify-self:center}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats div{border-top:3px solid var(--c,var(--leaf));padding-top:8px}
+.stats b{display:block;font:600 clamp(26px,4vw,36px)/1.1 Outfit,sans-serif}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--prot)}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:10px 0}.eq .t{border-top:1px solid var(--line);padding-top:6px;font-weight:600}
+.list{list-style:none;padding:0;margin:8px 0 0}.list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--mut);font-size:22px}
+.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
+@media(max-width:600px){.add{grid-template-columns:1fr 1fr}.add label:first-child{grid-column:1/-1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+</style>
+<section id="v-today" class="view wrap" hidden>
+<div class="hero card">
+<svg id="ring" viewBox="0 0 200 200" role="img" aria-label="Calories eaten against today's target"><circle cx="100" cy="100" r="84" fill="none" style="stroke:var(--line)" stroke-width="18"/><circle id="ringfg" cx="100" cy="100" r="84" fill="none" style="stroke:var(--leaf)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="0 528"/><text id="ringnum" x="100" y="104" text-anchor="middle" style="fill:var(--ink);font:600 44px Outfit,sans-serif">0</text><text id="ringlbl" x="100" y="132" text-anchor="middle" style="fill:var(--mut);font:500 14px Inter,sans-serif">kcal left</text></svg>
+<div><h2 id="today-h">Today</h2><div class="stats" id="stats"></div></div></div>
+<div class="cols">
+<div class="card"><h3>Today's balance</h3><div class="eq" id="bal"></div><p class="mut small" id="bal-note"></p></div>
+<div class="card"><h3>Eaten today</h3><ul class="list" id="foodlist"></ul>
+<form class="add" id="manual"><label>Food<input id="mf-n" placeholder="e.g. 2 idlis with sambar" required></label><label>kcal<input id="mf-k" type="number" min="0" max="5000" inputmode="numeric" required></label><label>Protein g<input id="mf-p" type="number" min="0" max="300" inputmode="numeric"></label><button class="btn">Add</button></form></div>
+</div></section>
+
+<style>
+.planbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.mh{display:flex;gap:14px;align-items:center}.plate{width:78px;height:78px;flex:none}
+.slot{margin:0;font-size:13px;color:var(--mut);font-weight:600}.mac{margin:4px 0 0;font-size:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--leaf)}
+details ul{padding:0;list-style:none;margin:0}details li{padding:5px 0}details ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+details ol{padding-left:20px}
+.lnk{color:var(--leaf);font-weight:600}
+.empty{text-align:center;padding:40px 18px}
+.groc{columns:2 220px;padding-left:20px}
+</style>
+<section id="v-plan" class="view wrap" hidden>
+<div class="planbar"><div><h2 id="plan-h">Today's meals</h2><p id="plan-sub" class="mut"></p><div class="key"><span style="--c:var(--leaf)">Vegetables & fruit</span><span style="--c:var(--grain)">Whole grains</span><span style="--c:var(--prot)">Protein</span></div></div><button class="btn" id="gen">Make today's plan</button></div>
+<p id="plan-msg" class="msg" hidden></p>
+<p id="plan-tip" class="mut" hidden></p>
+<div id="meals" class="meals"></div>
+<div class="card" id="groc-card" hidden><h3>Grocery list for today</h3><ul id="groc" class="groc"></ul><button class="btn alt" id="copyg">Copy list</button></div>
+</section>
+
+<style>
+.drop{display:grid;place-items:center;min-height:260px;border:2px dashed var(--line);border-radius:16px;text-align:center;padding:16px;cursor:pointer;background:var(--bg)}
+.drop img{max-height:380px;max-width:100%;border-radius:12px}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.big{font:600 34px/1.1 Outfit,sans-serif;margin:10px 0 2px}
+</style>
+<section id="v-scan" class="view wrap" hidden>
+<div class="cols">
+<div class="card"><h2>Scan your food</h2><p class="mut">Photograph your plate and get an estimate of calories and macros.</p>
+<label class="drop" for="file"><img id="prev" alt="Your food photo" hidden><span id="droptxt"><b>Take or choose a photo</b><br><span class="mut small">One plate or bowl, from above, works best</span></span></label>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row"><button class="btn" id="analyze" disabled>Check calories</button></div></div>
+<div class="card"><h3>Result</h3><p id="scan-msg" class="msg" hidden></p><div id="scan-res"><p class="mut">Your estimate shows here.</p></div></div>
+</div></section>
+
+<section id="v-move" class="view wrap" hidden>
+<div class="cols">
+<div class="card"><h2>Log a workout</h2><h4>Activity</h4><div class="chips" id="acts"></div>
+<h4>Minutes</h4><div class="chips" id="minchips"></div><label style="margin-top:10px">Or type minutes<input type="number" id="mins" min="1" max="300" value="30" inputmode="numeric"></label>
+<p class="big" id="burnprev"></p><p class="mut small">Estimated calories burned on top of your normal day</p>
+<div class="row"><button class="btn" id="addmove">Add workout</button></div></div>
+<div class="card"><h3>Today's workouts</h3><ul class="list" id="movelist"></ul><p class="mut small">Uses standard MET values for each activity and leaves out your resting burn, which your daily target already counts.</p></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(x,d=0)=>{const n=Number(x);return isFinite(n)?n:d};
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const sum=(a,k)=>(a||[]).reduce((s,x)=>s+num(x[k]),0);
+
+const OPTS={
+sex:[['m','Male'],['f','Female']],
+act:[['1.2','Mostly sitting'],['1.375','On my feet sometimes'],['1.55','Lots of walking'],['1.725','Physical work']],
+goal:[['lose','Lose fat'],['keep','Stay the same'],['gain','Build muscle']],
+days:[['7','7 days'],['14','14 days'],['30','30 days'],['60','60 days'],['90','90 days']],
+diet:[['veg','Vegetarian'],['egg','Eggetarian'],['non','Non-veg'],['vegan','Vegan'],['jain','Jain']],
+cuisine:[['south','South Indian'],['north','North Indian'],['mixed','Mixed Indian'],['global','Continental']],
+style:[['balanced','Balanced'],['protein','High-protein'],['lowcarb','Lower-carb']],
+prot:[['paneer','Paneer','d'],['tofu','Tofu','v'],['soya','Soya chunks','v'],['dal','Dal / lentils','v'],['chana','Chickpeas','v'],['rajma','Rajma','v'],['curd','Curd / Greek yogurt','d'],['eggs','Eggs','e'],['chicken','Chicken','m'],['fish','Fish','m'],['prawns','Prawns','m'],['mutton','Mutton','m']],
+grain:[['brown rice','Brown rice'],['millets','Millets'],['jowar','Jowar'],['ragi','Ragi'],['oats','Oats'],['quinoa','Quinoa'],['roti','Whole-wheat roti'],['poha','Poha'],['white rice','White rice']],
+veg:[['spinach','Spinach'],['broccoli','Broccoli'],['capsicum','Capsicum'],['carrot','Carrot'],['beans','Beans'],['cabbage','Cabbage'],['cauliflower','Cauliflower'],['tomato','Tomato'],['cucumber','Cucumber'],['mushroom','Mushroom'],['bottle gourd','Bottle gourd'],['okra','Okra'],['fruit','Seasonal fruit']],
+avoid:[['nuts','Nuts'],['dairy','Dairy'],['gluten','Gluten'],['soy','Soy'],['shellfish','Shellfish'],['onion and garlic','Onion & garlic']],
+meals:[['3','3 meals'],['4','3 + a snack'],['5','3 + 2 snacks']],
+cook:[['15','15 min'],['30','30 min'],['45','45+ min']],
+budget:[['low','Tight'],['mid','Moderate'],['any','No limit']]
+};
+const label=(k,v)=>(OPTS[k].find(o=>o[0]===v)||[,v])[1];
+const allow=(tag,diet)=>tag==='v'||(tag==='d'&&diet!=='vegan')||(tag==='e'&&(diet==='egg'||diet==='non'))||(tag==='m'&&diet==='non');
+const tagOf=v=>(OPTS.prot.find(o=>o[0]===v)||[])[2];
+const DEF={sex:'m',age:22,h:172,w:72,act:'1.375',goal:'lose',days:'30',diet:'veg',cuisine:'south',style:'balanced',prot:['paneer','dal','curd'],grain:['millets','roti'],veg:['spinach','tomato','capsicum','cucumber'],avoid:[],meals:'4',cook:'30',budget:'mid'};
+const SPLIT={3:[['Breakfast',.3],['Lunch',.4],['Dinner',.3]],4:[['Breakfast',.25],['Lunch',.35],['Evening snack',.1],['Dinner',.3]],5:[['Breakfast',.22],['Mid-morning snack',.1],['Lunch',.32],['Evening snack',.1],['Dinner',.26]]};
+const ACTS=[['Brisk walk',4.3],['Running',8.3],['Cycling',6.8],['Weight training',5],['HIIT',8],['Skipping rope',11.8],['Swimming',6],['Yoga',2.5],['Badminton',5.5],['Cricket',5],['Dancing',5],['Stair climbing',8.8]];
+
+// Built-in recipes, used when the AI connection is not available
+const LIB=[
+{t:'b',n:'Moong dal chilla with mint curd',ok:'veg egg non jain',k:380,p:22,c:44,f:12,pl:[45,25,30],m:20,i:[['Yellow moong dal, soaked 4 h','80 g'],['Chopped spinach and cabbage','1 cup'],['Ginger, green chilli','to taste'],['Thick curd','100 g'],['Mint leaves','a handful'],['Oil','1 tsp']],st:['Grind the soaked dal with ginger and chilli into a pourable batter.','Stir in spinach and cabbage, add salt.','Spread thin on a hot tawa with a few drops of oil and cook 2 minutes a side.','Blend curd with mint for the dip.']},
+{t:'b',n:'Ragi dosa with sambar',ok:'veg egg non vegan',k:360,p:14,c:58,f:8,pl:[40,40,20],m:25,i:[['Ragi flour','50 g'],['Rice flour','20 g'],['Toor dal (for sambar)','30 g'],['Mixed vegetables: drumstick, carrot, tomato','1 cup'],['Sambar powder, tamarind','1 tsp each'],['Oil','1 tsp']],st:['Mix ragi and rice flour with water and salt into a thin batter; rest 10 minutes.','Pressure-cook dal with vegetables, then simmer with tamarind and sambar powder.','Pour thin dosas on a hot tawa and serve with sambar.']},
+{t:'b',n:'Masala egg bhurji with multigrain toast',ok:'egg non',k:400,p:26,c:32,f:18,pl:[35,30,35],m:15,i:[['Eggs','3'],['Onion, tomato, capsicum, chopped','1 cup'],['Multigrain bread','2 slices'],['Turmeric, chilli, coriander','to taste'],['Oil','1 tsp']],st:['Sauté onion, capsicum and tomato in oil with spices.','Add beaten eggs and scramble on low heat until just set.','Serve with toasted bread.']},
+{t:'b',n:'Vegetable oats upma',ok:'veg egg non vegan',k:340,p:12,c:52,f:10,pl:[45,40,15],m:15,i:[['Rolled oats','60 g'],['Peas, carrot, beans, chopped','1 cup'],['Mustard seeds, curry leaves, chilli','1 tsp'],['Roasted peanuts','1 tbsp'],['Oil','1 tsp']],st:['Dry-roast oats for 2 minutes and set aside.','Temper mustard seeds and curry leaves, then cook the vegetables until tender.','Add oats and hot water, stir until soft, and top with peanuts.']},
+{t:'l',n:'Dal tadka, phulkas and sabzi',ok:'veg egg non vegan jain',k:520,p:22,c:78,f:13,pl:[45,30,25],m:30,i:[['Toor or moong dal','60 g'],['Whole-wheat atta','60 g (2 phulkas)'],['Seasonal sabzi: beans or bottle gourd','1.5 cups'],['Cumin, hing, tomato','for tadka'],['Oil or ghee','2 tsp']],st:['Pressure-cook the dal with turmeric until soft.','Make a tadka of cumin, hing and tomato and pour over the dal.','Cook the sabzi with light spices; roll and puff the phulkas.']},
+{t:'l',n:'Rajma with brown rice and kachumber',ok:'veg egg non vegan',k:560,p:22,c:86,f:12,pl:[40,35,25],m:40,i:[['Rajma, soaked overnight','70 g dry'],['Brown rice','60 g dry'],['Onion, tomato, ginger-garlic','1 cup'],['Cucumber, onion, tomato, lemon','1 cup salad'],['Oil','2 tsp']],st:['Pressure-cook rajma until very soft.','Cook a masala of onion, tomato and ginger-garlic, add rajma and simmer 10 minutes.','Serve with brown rice and a lemony kachumber salad.']},
+{t:'l',n:'Paneer tikka millet bowl',ok:'veg egg non jain',k:580,p:34,c:52,f:24,pl:[45,25,30],m:30,i:[['Paneer','120 g'],['Hung curd, tikka spices','3 tbsp'],['Foxtail millet','50 g dry'],['Capsicum, tomato, cucumber','1.5 cups'],['Mint chutney','2 tbsp']],st:['Marinate paneer and capsicum in spiced curd for 15 minutes.','Grill or pan-roast until charred at the edges.','Serve over cooked millet with salad and mint chutney.']},
+{t:'l',n:'Chicken curry with jowar rotis and salad',ok:'non',k:600,p:42,c:54,f:22,pl:[40,30,30],m:40,i:[['Chicken, skinless','150 g'],['Jowar flour','60 g (2 rotis)'],['Onion, tomato, ginger-garlic','1 cup'],['Curry spices','1 tbsp'],['Cucumber-carrot salad','1 cup'],['Oil','2 tsp']],st:['Brown onion and ginger-garlic, add tomato and spices, cook to a thick masala.','Add chicken and simmer covered for 20 minutes.','Make jowar rotis on a hot tawa and serve with salad.']},
+{t:'s',n:'Roasted chana and an apple',ok:'veg egg non vegan jain',k:200,p:9,c:34,f:4,pl:[50,0,50],m:2,i:[['Roasted chana','30 g'],['Apple','1 medium']],st:['Pack the chana; slice the apple.','Eat slowly with a glass of water.']},
+{t:'s',n:'Sprouts chaat',ok:'veg egg non vegan',k:180,p:11,c:26,f:3,pl:[50,0,50],m:10,i:[['Moong sprouts, steamed','1 cup'],['Onion, tomato, cucumber, chopped','0.5 cup'],['Lemon, chaat masala, coriander','to taste']],st:['Steam sprouts for 5 minutes and let them cool.','Toss with the vegetables, lemon and chaat masala.']},
+{t:'s',n:'Greek yogurt with banana and seeds',ok:'veg egg non jain',k:210,p:14,c:28,f:5,pl:[45,0,55],m:3,i:[['Greek yogurt or hung curd','150 g'],['Banana','1 small'],['Flax or pumpkin seeds','1 tbsp']],st:['Slice the banana over the yogurt.','Top with the seeds.']},
+{t:'d',n:'Palak paneer with jowar rotis',ok:'veg egg non',k:500,p:28,c:46,f:22,pl:[50,25,25],m:30,i:[['Spinach','250 g'],['Paneer','100 g'],['Onion, tomato, garlic','0.5 cup'],['Jowar flour','50 g (2 small rotis)'],['Oil','2 tsp']],st:['Blanch spinach for 2 minutes and blend smooth.','Cook onion, garlic and tomato, add the spinach purée and simmer.','Add paneer cubes for the last 3 minutes; serve with jowar rotis.']},
+{t:'d',n:'Grilled fish, sautéed veg and millet',ok:'non',k:480,p:38,c:40,f:16,pl:[45,25,30],m:30,i:[['Fish fillet (rohu, basa or seer)','150 g'],['Lemon, turmeric, chilli, garlic','for marinade'],['Broccoli, beans, carrot','1.5 cups'],['Little millet','40 g dry'],['Oil','2 tsp']],st:['Marinate the fish for 10 minutes and pan-grill 3–4 minutes a side.','Sauté the vegetables with garlic and pepper.','Serve with cooked millet.']},
+{t:'d',n:'Tofu and veg stir-fry with quinoa',ok:'veg egg non vegan',k:460,p:26,c:50,f:16,pl:[50,25,25],m:25,i:[['Firm tofu','150 g'],['Capsicum, broccoli, mushroom','1.5 cups'],['Quinoa','45 g dry'],['Soy sauce, garlic, ginger','1 tbsp'],['Oil','2 tsp']],st:['Rinse and cook the quinoa.','Pan-fry tofu cubes until golden and set aside.','Stir-fry the vegetables with garlic and ginger, return the tofu and toss with soy sauce.']},
+{t:'d',n:'Moong dal khichdi with curd and salad',ok:'veg egg non jain',k:470,p:20,c:72,f:11,pl:[40,35,25],m:25,i:[['Moong dal','40 g'],['Brown rice or millet','40 g'],['Bottle gourd and beans','1 cup'],['Curd','100 g'],['Ghee','1 tsp']],st:['Wash dal and rice and pressure-cook with vegetables, turmeric and salt.','Temper with cumin in ghee.','Serve with curd and a cucumber salad.']}
+];
+
+const KEY='dietplanner.v1';
+let P=null,D=null,view='today',step=0,W=null,S=null,imgOK=false,DB=null,UID=null,dirty=false,SCAN=null,mult=1,act=0,scanImg=null;
+try{view=localStorage.getItem(KEY+'.tab')||'today'}catch(e){}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');P=o.profile||null;D=(o.days||{})[today()]||null}catch(e){}}
+function saveLocal(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');o.profile=P;o.days=o.days||{};if(D)o.days[D.date]=D;const ks=Object.keys(o.days).sort();while(ks.length>14)delete o.days[ks.shift()];localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+let saveT;function save(){dirty=true;saveLocal();clearTimeout(saveT);saveT=setTimeout(saveRemote,700)}
+async function saveRemote(){if(!DB||!UID)return;try{if(P)await DB.doc(`data/users/${UID}/profile`).set(JSON.parse(JSON.stringify(P)));if(D)await DB.doc(`data/users/${UID}/d-${D.date}`).set(JSON.parse(JSON.stringify(D)))}catch(e){}}
+function day(){if(!D||D.date!==today())D={date:today(),plan:null,food:[],moves:[],ate:[]};return D}
+function dayN(){if(!P)return 1;const n=Math.floor((new Date(today())-new Date(P.start||today()))/864e5)+1;return Math.max(1,Math.min(num(P.days,30),n))}
+
+function targets(p){const w=num(p.w,70),h=num(p.h,170),a=num(p.age,25);
+const bmr=10*w+6.25*h-5*a+(p.sex==='f'?-161:5),tdee=bmr*num(p.act,1.375),floor=p.sex==='f'?1200:1500;
+let kcal=tdee,capped=false;
+if(p.goal==='lose'){kcal=tdee-Math.min(500,tdee*.2);if(kcal<floor){kcal=Math.min(floor,tdee);capped=true}}
+else if(p.goal==='gain')kcal=tdee+300;
+const pr=Math.round(w*(p.goal==='keep'?1.2:1.6)*(p.style==='protein'?1.1:1));
+const fat=Math.round(kcal*(p.style==='lowcarb'?.35:.27)/9);
+const carb=Math.max(0,Math.round((kcal-pr*4-fat*9)/4));
+return{bmr:Math.round(bmr),tdee:Math.round(tdee),kcal:Math.round(kcal),pr,fat,carb,floor,capped}}
+
+function setAI(){const p=$('#ai');if(S){p.textContent='AI: on'}else{p.textContent='AI: off · built-in recipes'}}
+function msg(sel,t){const e=$(sel);e.textContent=t||'';e.hidden=!t}
+function errText(e){if(e&&e.code==='not_granted'){S=null;setAI();return'AI access wasn’t allowed for this page.'}if(e&&e.code==='rate_limited')return'Too many requests right now. Try again in a minute.';return'Something went wrong while asking the AI.'}
+
+function render(){const setup=!P||view==='profile';$$('.view').forEach(v=>v.hidden=true);$('#tabs').hidden=!P;
+if(setup){$('#v-setup').hidden=false;renderWiz()}else{$('#v-'+view).hidden=false;({today:rToday,plan:rPlan,scan:rScan,move:rMove})[view]()}
+$$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===view&&P?'page':'false'));
+if(P)$('#sub').textContent=`Day ${dayN()} of ${P.days} · ${label('goal',P.goal)} · ${label('diet',P.diet)}`}
+
+/* ---------- setup wizard ---------- */
+function chips(c){const k=c.dataset.k,one=c.hasAttribute('data-one');let o=OPTS[k];if(k==='prot')o=o.filter(x=>allow(x[2],W.diet));
+c.innerHTML=o.map(([v,l])=>{const on=one?W[k]===v:(W[k]||[]).includes(v);return`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`}).join('')}
+function renderWiz(){if(!W)W=JSON.parse(JSON.stringify(P||DEF));
+$$('.step').forEach(s=>s.hidden=+s.dataset.s!==step);$('#progbar').style.width=((step+1)/6*100)+'%';$('#stepno').textContent=`Step ${step+1} of 6`;
+$('#back').hidden=step===0&&!P;$('#back').textContent=step===0?'Cancel':'Back';$('#next').textContent=step===5?(P?'Save changes':'Start my plan'):'Next';
+$$('.chips[data-k]').forEach(chips);['age','h','w'].forEach(k=>$('#'+k).value=W[k]);msg('#wiz-msg','');if(step===5)rTsum()}
+function rTsum(){const t=targets(W),def=t.tdee-t.kcal,days=num(W.days,30);
+let note=W.goal==='lose'?`That's about ${def} kcal under your maintenance of ${t.tdee} kcal, which works out to roughly ${(def*days/7700).toFixed(1)} kg over ${days} days if you stick to it. Workouts you log add to this.`:W.goal==='gain'?`That's 300 kcal above your maintenance of ${t.tdee} kcal, a slow lean gain. Pair it with strength training.`:`This matches your maintenance of about ${t.tdee} kcal.`;
+if(t.capped)note+=` Your target is held at a safe minimum of ${t.kcal} kcal. To go faster, add activity rather than eating less.`;
+$('#tsum').innerHTML=`<div class="tg"><div><b>${t.kcal}</b><span class="mut small">kcal a day</span></div><div><b>${t.pr} g</b><span class="mut small">protein</span></div><div><b>${t.carb} g</b><span class="mut small">carbs</span></div><div><b>${t.fat} g</b><span class="mut small">fat</span></div></div><p>${esc(note)}</p><p class="mut small">These are estimates, not medical advice. If you are pregnant, have diabetes, a heart or kidney condition, or take regular medication, check with a doctor before starting.</p>`}
+$('#v-setup').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.parentElement,k=c.dataset.k,v=b.dataset.v;
+if(c.hasAttribute('data-one')){W[k]=v;c.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b))}else{const a=W[k]=W[k]||[],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.setAttribute('aria-pressed',i<0)}
+if(k==='diet'){W.prot=(W.prot||[]).filter(p=>allow(tagOf(p),W.diet));chips($('.chips[data-k=prot]'))}});
+['age','h','w'].forEach(k=>$('#'+k).addEventListener('input',e=>W[k]=e.target.value));
+$('#next').onclick=()=>{
+if(step===0){const a=num(W.age),h=num(W.h),w=num(W.w);if(a<18||a>90||h<120||h>230||w<30||w>250)return msg('#wiz-msg','Please enter an age from 18 to 90, height in cm and weight in kg.')}
+if(step===3&&!(W.prot||[]).length)return msg('#wiz-msg','Pick at least one protein you eat.');
+if(step<5){step++;renderWiz();window.scrollTo(0,0);return}
+const changed=JSON.stringify({...P,start:0})!==JSON.stringify({...W,start:0});
+W.age=num(W.age);W.h=num(W.h);W.w=num(W.w);if(!W.start)W.start=today();P=W;W=null;step=0;day();if(changed)D.plan=null,D.ate=[];view='plan';save();render();window.scrollTo(0,0)};
+$('#back').onclick=()=>{if(step===0){W=null;view='today';render();return}step--;renderWiz()};
+
+/* ---------- today ---------- */
+function rToday(){day();const t=targets(P),eat=sum(D.food,'kcal'),pro=sum(D.food,'protein'),burn=sum(D.moves,'kcal'),left=t.kcal-eat,C=527.8;
+$('#ringfg').setAttribute('stroke-dasharray',`${Math.min(1,eat/t.kcal)*C} ${C}`);$('#ringfg').style.stroke=left<0?'var(--prot)':'var(--leaf)';
+$('#ringnum').textContent=Math.abs(Math.round(left));$('#ringlbl').textContent=left>=0?'kcal left today':'kcal over target';
+$('#today-h').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+$('#stats').innerHTML=`<div><b>${Math.round(eat)}</b><span class="mut small">eaten of ${t.kcal} kcal</span></div><div style="--c:var(--grain)"><b>${Math.round(burn)}</b><span class="mut small">kcal burned in workouts</span></div><div style="--c:var(--prot)"><b>${Math.round(pro)} g</b><span class="mut small">protein of ${t.pr} g</span><div class="bar"><i style="width:${Math.min(100,pro/t.pr*100)}%"></i></div></div><div style="--c:var(--mut)"><b>${D.food.length}</b><span class="mut small">items logged</span></div>`;
+const bal=t.tdee+burn-eat;
+$('#bal').innerHTML=`<span>Your body's normal burn</span><span>${t.tdee} kcal</span><span>+ Workouts</span><span>${Math.round(burn)} kcal</span><span>− Eaten</span><span>${Math.round(eat)} kcal</span><span class="t">${bal>=0?'Deficit':'Surplus'}</span><span class="t">${Math.abs(Math.round(bal))} kcal</span>`;
+$('#bal-note').textContent=(bal>0?`About ${Math.round(bal/7.7)} g of fat if the day ended now. `:'')+'Estimate based on about 7,700 kcal per kg of fat. Day-to-day weight also moves with water and salt, so judge by the weekly trend.';
+$('#foodlist').innerHTML=D.food.length?D.food.map((f,i)=>`<li><span>${esc(f.name)}<br><span class="mut small">${Math.round(num(f.kcal))} kcal · ${Math.round(num(f.protein))} g protein</span></span><button class="x" data-delf="${i}" aria-label="Remove">×</button></li>`).join(''):'<li class="mut">Nothing yet. Log a planned meal, scan a photo, or add it below.</li>'}
+$('#foodlist').addEventListener('click',e=>{const b=e.target.closest('[data-delf]');if(!b)return;const f=D.food.splice(+b.dataset.delf,1)[0];if(f&&f.mi!=null)D.ate=D.ate.filter(x=>x!==f.mi);save();rToday()});
+$('#manual').addEventListener('submit',e=>{e.preventDefault();day();D.food.push({name:$('#mf-n').value.trim()||'Food',kcal:num($('#mf-k').value),protein:num($('#mf-p').value),src:'manual'});e.target.reset();save();rToday()});
+
+/* ---------- meal plan ---------- */
+function plateSVG(pl){const v=num(pl&&pl.veg,50),g=num(pl&&pl.grain,25),p=num(pl&&pl.protein,25),s=(v+g+p)||100,C=2*Math.PI*30;let off=0;
+const seg=(val,col)=>{const len=val/s*C;const h=`<circle r="30" cx="40" cy="40" fill="none" style="stroke:${col}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 40 40)"/>`;off+=len;return h};
+return`<svg class="plate" viewBox="0 0 80 80" role="img" aria-label="Plate: ${Math.round(v/s*100)}% vegetables, ${Math.round(g/s*100)}% grains, ${Math.round(p/s*100)}% protein">${seg(v,'var(--leaf)')}${seg(g,'var(--grain)')}${seg(p,'var(--prot)')}</svg>`}
+function mk(r,goal,slot){const f=goal/r.k;return{slot,name:r.n,kcal:Math.round(r.k*f),protein:Math.round(r.p*f),carbs:Math.round(r.c*f),fat:Math.round(r.f*f),plate:{veg:r.pl[0],grain:r.pl[1],protein:r.pl[2]},timeMin:r.m,ingredients:r.i.map(([item,qty])=>({item,qty})),steps:r.st,scale:Math.round(f*10)/10}}
+const typeOf=slot=>/snack/i.test(slot)?'s':slot[0].toLowerCase();
+const pool=(ty,diet)=>{const a=LIB.filter(r=>r.t===ty&&r.ok.split(' ').includes(diet));return a.length?a:LIB.filter(r=>r.t===ty&&r.ok.includes('vegan'))};
+function fallbackPlan(p,t,n){return{src:'lib',tip:'Built-in recipes are scaled to your calories. Portions are marked with a size, e.g. ×1.2 means 1.2 times the listed quantities.',meals:SPLIT[p.meals].map(([slot,share],i)=>{const a=pool(typeOf(slot),p.diet);return mk(a[(n+i)%a.length],t.kcal*share,slot)})}}
+const dietText=p=>label('diet',p.diet)+(p.diet==='jain'?' (no onion, garlic, potato or other root vegetables)':'')+(p.diet==='vegan'?' (no dairy, eggs, meat or honey)':'');
+function profileText(p,t){const sl=SPLIT[p.meals].map(([s,sh])=>`${s} ~${Math.round(t.kcal*sh)} kcal`).join(', ');
+return`Person: ${p.sex==='f'?'female':'male'}, ${p.age} years, ${p.h} cm, ${p.w} kg. Goal: ${label('goal',p.goal)}. Diet: ${dietText(p)}. Cuisine: ${label('cuisine',p.cuisine)}. Plan style: ${label('style',p.style)}.
+Daily target: ${t.kcal} kcal, protein ${t.pr} g, carbs about ${t.carb} g, fat about ${t.fat} g. Meals: ${sl}.
+Ingredients they like — proteins: ${p.prot.join(', ')||'any suitable'}; grains: ${(p.grain||[]).join(', ')||'any whole grain'}; vegetables: ${(p.veg||[]).join(', ')||'any seasonal'}. Avoid completely: ${(p.avoid||[]).join(', ')||'nothing'}. Max cooking time per meal: ${p.cook} minutes. Budget: ${label('budget',p.budget)}; use ingredients easy to buy in an Indian city.
+Follow the Harvard Healthy Eating Plate: in main meals about half vegetables and fruit, a quarter whole grains and a quarter healthy protein; small amounts of healthy oil; water, tea or coffee rather than sugary drinks; limit refined grains, processed meat and butter.
+Use realistic home portions in grams, cups or pieces. Nutrition numbers must be realistic for the stated quantities.`}
+const mealSchema=`{"slot":"","name":"","kcal":0,"protein":0,"carbs":0,"fat":0,"plate":{"veg":50,"grain":25,"protein":25},"timeMin":0,"ingredients":[{"item":"","qty":""}],"steps":[""]}`;
+function cleanMeal(m,slot){m=m||{};const arr=x=>Array.isArray(x)?x:[];return{slot:String(m.slot||slot||'Meal'),name:String(m.name||'Meal'),kcal:Math.round(num(m.kcal)),protein:Math.round(num(m.protein)),carbs:Math.round(num(m.carbs)),fat:Math.round(num(m.fat)),plate:{veg:num(m.plate&&m.plate.veg,50),grain:num(m.plate&&m.plate.grain,25),protein:num(m.plate&&m.plate.protein,25)},timeMin:Math.round(num(m.timeMin,20)),ingredients:arr(m.ingredients).map(x=>typeof x==='string'?{item:x,qty:''}:{item:String(x&&x.item||''),qty:String(x&&x.qty||'')}),steps:arr(m.steps).map(String)}}
+async function genPlan(){const t=targets(P),n=dayN(),b=$('#gen');b.disabled=true;let plan=null;
+if(S){msg('#plan-msg','Planning your meals… this takes about 20 seconds.');
+try{const r=await S.json(`You are a careful nutrition planner for Indian home cooking. Create the meals for day ${n} of a ${P.days}-day plan; vary dishes from earlier days.\n${profileText(P,t)}\nThe day's total must be within 5% of ${t.kcal} kcal and reach the protein target. Give 3–6 short, clear cooking steps per meal.\nReturn only JSON: {"meals":[${mealSchema}],"tip":"one short practical tip for today"}`,{modelTier:'default'});
+if(r&&Array.isArray(r.meals)&&r.meals.length)plan={src:'ai',tip:String(r.tip||''),meals:r.meals.map(m=>cleanMeal(m))};msg('#plan-msg',plan?'':'The AI reply was incomplete, so these are built-in recipes.')}catch(e){msg('#plan-msg',errText(e)+' Showing built-in recipes instead.')}}
+else msg('#plan-msg','AI isn’t connected here, so these come from the built-in recipe set.');
+if(!plan)plan=fallbackPlan(P,t,n);day();D.plan=plan;D.ate=[];save();b.disabled=false;rPlan()}
+async function swap(i){const m=D.plan.meals[i],t=targets(P),btn=$(`[data-swap="${i}"]`);if(btn){btn.disabled=true;btn.textContent='Swapping…'}let nm=null;
+if(S&&D.plan.src==='ai'){try{const r=await S.json(`You are a careful nutrition planner for Indian home cooking.\n${profileText(P,t)}\nReplace only the "${m.slot}" meal. It must be a different dish from: ${D.plan.meals.map(x=>x.name).join('; ')}. Keep it near ${m.kcal} kcal and ${m.protein} g protein.\nReturn only JSON for the one meal: ${mealSchema}`,{modelTier:'default'});if(r&&r.name)nm=cleanMeal(r,m.slot)}catch(e){msg('#plan-msg',errText(e))}}
+if(!nm){const a=pool(typeOf(m.slot),P.diet),j=a.findIndex(r=>r.n===m.name);nm=mk(a[(j+1)%a.length],m.kcal,m.slot)}
+nm.slot=m.slot;D.plan.meals[i]=nm;D.ate=(D.ate||[]).filter(x=>x!==i);save();rPlan()}
+function rPlan(){day();const t=targets(P),pl=D.plan;
+$('#plan-sub').textContent=`Day ${dayN()} of ${P.days} · ${t.kcal} kcal · ${t.pr} g protein · ${label('meals',P.meals)}`;
+$('#gen').textContent=pl?'Make a new plan':'Make today’s plan';
+const tip=$('#plan-tip');tip.textContent=pl&&pl.tip||'';tip.hidden=!(pl&&pl.tip);
+if(!pl){$('#meals').innerHTML=`<div class="card empty" style="grid-column:1/-1"><h3>Your day isn't planned yet</h3><p class="mut">Tap “Make today’s plan” for breakfast to dinner, with ingredients, steps and a grocery list, built around your ${t.kcal} kcal target.</p></div>`;$('#groc-card').hidden=true;return}
+const tot=sum(pl.meals,'kcal');
+$('#meals').innerHTML=pl.meals.map((m,i)=>{const done=(D.ate||[]).includes(i);return`<article class="meal card"><div class="mh">${plateSVG(m.plate)}<div><p class="slot">${esc(m.slot)} · ${num(m.timeMin)} min${m.scale&&m.scale!==1?` · portion ×${m.scale}`:''}</p><h3>${esc(m.name)}</h3><p class="mac"><b>${num(m.kcal)} kcal</b> · P ${num(m.protein)} g · C ${num(m.carbs)} g · F ${num(m.fat)} g</p></div></div>
+<details><summary>Ingredients and steps</summary><ul>${m.ingredients.map(x=>`<li><span>${esc(x.item)}</span><span class="mut">${esc(x.qty)}</span></li>`).join('')}</ul><ol>${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+<div class="row"><button class="btn${done?' alt':''}" data-ate="${i}" ${done?'disabled':''}>${done?'Logged':'I ate this'}</button><button class="btn alt" data-swap="${i}">Swap</button><a class="lnk" href="https://www.youtube.com/results?search_query=${encodeURIComponent(m.name+' recipe')}" target="_blank" rel="noopener">Watch a recipe ↗</a></div></article>`}).join('')+`<p class="mut small" style="grid-column:1/-1">Day total: ${tot} kcal · ${sum(pl.meals,'protein')} g protein${pl.src==='ai'?' · AI-written plan, check quantities as you cook':''}</p>`;
+const g=new Map();pl.meals.forEach(m=>m.ingredients.forEach(x=>{const k=x.item.trim().toLowerCase();if(!k)return;const o=g.get(k);o?o.q.push(x.qty):g.set(k,{n:x.item.trim(),q:[x.qty]})}));
+$('#groc').innerHTML=[...g.values()].map(o=>`<li>${esc(o.n)} <span class="mut">${esc(o.q.filter(Boolean).join(' + '))}</span></li>`).join('');$('#groc-card').hidden=false}
+$('#gen').onclick=genPlan;
+$('#meals').addEventListener('click',e=>{const a=e.target.closest('[data-ate]'),s=e.target.closest('[data-swap]');
+if(a){const i=+a.dataset.ate,m=D.plan.meals[i];if((D.ate||[]).includes(i))return;D.ate.push(i);D.food.push({name:m.name,kcal:m.kcal,protein:m.protein,carbs:m.carbs,fat:m.fat,src:'plan',mi:i});save();rPlan()}
+if(s&&!s.disabled)swap(+s.dataset.swap)});
+$('#copyg').onclick=async()=>{const txt=[...$$('#groc li')].map(l=>'- '+l.textContent.trim()).join('\n');try{await navigator.clipboard.writeText(txt);$('#copyg').textContent='Copied'}catch(e){$('#copyg').textContent='Copy blocked: select the list instead'}setTimeout(()=>$('#copyg').textContent='Copy list',2000)};
+
+/* ---------- scan ---------- */
+function rScan(){if(!SCAN&&!S)msg('#scan-msg','Photo checking needs the AI connection. Until it connects, add food by hand on the Today tab.');else if(!SCAN)msg('#scan-msg','')}
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;scanImg=f;$('#prev').src=URL.createObjectURL(f);$('#prev').hidden=false;$('#droptxt').hidden=true;$('#analyze').disabled=false;SCAN=null;$('#scan-res').innerHTML='<p class="mut">Tap “Check calories”.</p>'};
+async function shrink(f){try{const b=await createImageBitmap(f),s=Math.min(1,1024/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch(e){return f}}
+$('#analyze').onclick=async()=>{if(!scanImg)return;if(!S||!imgOK)return msg('#scan-msg','Photo checking isn’t available in this view. Add the food by hand on the Today tab.');
+const b=$('#analyze');b.disabled=true;msg('#scan-msg','Looking at your plate…');
+try{const img=await shrink(scanImg);const r=await S.json(`Look at this photo of food. Identify each distinct food item. Indian dishes are common, so name them as an Indian would (e.g. "idli", "chicken biryani", "dal tadka"). Estimate the portion you can see (e.g. "2 idlis", "1 cup", "150 g"). Give realistic calories as a low–high range for that portion, plus protein, carbs and fat in grams for the middle of the range. If the photo shows no food, return an empty items list and say so in the note.\nReturn only JSON: {"items":[{"name":"","portion":"","kcalLow":0,"kcalHigh":0,"protein":0,"carbs":0,"fat":0}],"confidence":"low|medium|high","note":"one short sentence on what could change the estimate, like hidden oil or portion depth"}`,{images:[img],modelTier:'default'});
+SCAN={items:(Array.isArray(r&&r.items)?r.items:[]).map(x=>({name:String(x.name||'Food'),portion:String(x.portion||''),lo:num(x.kcalLow),hi:num(x.kcalHigh,num(x.kcalLow)),p:num(x.protein),c:num(x.carbs),f:num(x.fat)})),conf:String(r&&r.confidence||''),note:String(r&&r.note||'')};mult=1;msg('#scan-msg','');rScanRes()}catch(e){msg('#scan-msg',errText(e))}b.disabled=false};
+function rScanRes(){const s=SCAN;if(!s)return;if(!s.items.length){$('#scan-res').innerHTML=`<p>${esc(s.note||'No food found in this photo.')}</p>`;return}
+const lo=sum(s.items,'lo')*mult,hi=sum(s.items,'hi')*mult,pr=sum(s.items,'p')*mult;
+$('#scan-res').innerHTML=`<ul class="list res">${s.items.map(x=>`<li><b>${esc(x.name)}</b><span>${Math.round(x.lo)}–${Math.round(x.hi)} kcal</span><span class="mut small">${esc(x.portion)}</span><span class="mut small">P ${Math.round(x.p)} · C ${Math.round(x.c)} · F ${Math.round(x.f)} g</span></li>`).join('')}</ul>
+<p class="big">${Math.round(lo)}–${Math.round(hi)} kcal</p><p class="mut">${Math.round(pr)} g protein · confidence: ${esc(s.conf||'unknown')}</p><p class="small">${esc(s.note)}</p>
+<h4>How much did you eat?</h4><div class="chips" id="multc">${[[.5,'Half'],[1,'All of it'],[1.5,'1.5×'],[2,'Double']].map(([v,l])=>`<button type="button" class="chip" data-m="${v}" aria-pressed="${v===mult}">${l}</button>`).join('')}</div>
+<div class="row"><button class="btn" id="addscan">Add to today</button></div>`}
+$('#scan-res').addEventListener('click',e=>{const c=e.target.closest('[data-m]');if(c){mult=+c.dataset.m;rScanRes();return}
+if(e.target.id==='addscan'&&SCAN){day();const s=SCAN;D.food.push({name:s.items.map(x=>x.name).join(', ')+(mult!==1?` (×${mult})`:''),kcal:Math.round((sum(s.items,'lo')+sum(s.items,'hi'))/2*mult),protein:Math.round(sum(s.items,'p')*mult),carbs:Math.round(sum(s.items,'c')*mult),fat:Math.round(sum(s.items,'f')*mult),src:'scan'});save();SCAN=null;$('#scan-res').innerHTML='<p>Added to today. <a class="lnk" href="#" id="gotoday">See today’s total</a></p>'}
+if(e.target.id==='gotoday'){e.preventDefault();go('today')}});
+
+/* ---------- workout ---------- */
+const burnOf=(met,min)=>Math.round((met-1)*num(P.w,70)*min/60);
+function rMove(){day();const min=num($('#mins').value,30);
+$('#acts').innerHTML=ACTS.map(([n],i)=>`<button type="button" class="chip" data-a="${i}" aria-pressed="${i===act}">${n}</button>`).join('');
+$('#minchips').innerHTML=[15,20,30,45,60,90].map(m=>`<button type="button" class="chip" data-mn="${m}" aria-pressed="${m===min}">${m}</button>`).join('');
+$('#burnprev').textContent=`≈ ${burnOf(ACTS[act][1],min)} kcal`;
+$('#movelist').innerHTML=D.moves.length?D.moves.map((m,i)=>`<li><span>${esc(m.name)}<br><span class="mut small">${m.min} min · ${m.kcal} kcal</span></span><button class="x" data-delm="${i}" aria-label="Remove">×</button></li>`).join(''):'<li class="mut">No workouts logged today.</li>'}
+$('#v-move').addEventListener('click',e=>{const a=e.target.closest('[data-a]'),m=e.target.closest('[data-mn]'),d=e.target.closest('[data-delm]');
+if(a){act=+a.dataset.a;rMove()}if(m){$('#mins').value=m.dataset.mn;rMove()}if(d){D.moves.splice(+d.dataset.delm,1);save();rMove()}});
+$('#mins').addEventListener('input',()=>{const min=num($('#mins').value,0);$('#burnprev').textContent=`≈ ${burnOf(ACTS[act][1],min)} kcal`;$$('#minchips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.mn===min))});
+$('#addmove').onclick=()=>{const min=Math.max(1,Math.min(300,num($('#mins').value,30)));day();D.moves.push({name:ACTS[act][0],min,kcal:burnOf(ACTS[act][1],min)});save();rMove()};
+
+/* ---------- nav + start ---------- */
+function go(t){view=t;if(t==='profile'){step=0;W=null}try{localStorage.setItem(KEY+'.tab',t==='profile'?'today':t)}catch(e){}render();window.scrollTo(0,0)}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+loadLocal();if(view==='profile'||!['today','plan','scan','move'].includes(view))view='today';render();
+(async()=>{if(!(window.claude&&claude.use)){setAI();return}
+claude.use('sample').then(async s=>{S=s||null;if(S){try{const l=await S.limits();imgOK=!!(l&&l.images)}catch(e){}}setAI();if(view==='scan'&&P)rScan()}).catch(()=>setAI());
+try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;DB=db;UID=id;
+const [ps,ds]=await Promise.all([db.doc(`data/users/${id}/profile`).get(),db.doc(`data/users/${id}/d-${today()}`).get()]);
+if(dirty){saveRemote();return}
+if(ps.exists)P=JSON.parse(JSON.stringify(ps.data()));if(ds.exists)D=JSON.parse(JSON.stringify(ds.data()));
+if(ps.exists||ds.exists){saveLocal();if(view!=='profile')render()}else if(P||D)saveRemote()}catch(e){}})();
+}
+</script>
+</body></html>
