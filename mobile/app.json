@@ -25,7 +25,14 @@
       "expo-router",
       "expo-status-bar",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Diet Planner uses the camera to photograph your food and estimate its calories.",
+          "photosPermission": "Diet Planner opens your photos so you can pick a food photo to check."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

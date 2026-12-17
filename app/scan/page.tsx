@@ -16,7 +16,7 @@ export default function ScanPage() {
   return <Scan profile={ctx.profile} />;
 }
 
-type Status = "idle" | "checking" | "not_connected" | "failed";
+type Status = "idle" | "checking" | "not_connected" | "not_food" | "failed";
 
 function Scan({ profile: p }: { profile: Profile }) {
   const [file, setFile] = useState<File | null>(null);
@@ -82,11 +82,13 @@ function Scan({ profile: p }: { profile: Profile }) {
             {status === "checking" ? "Looking at your plate…" : "Check calories"}
           </button>
 
-          {status === "not_connected" || status === "failed" ? (
+          {status === "not_connected" || status === "not_food" || status === "failed" ? (
             <div className="note" role="status">
               {status === "not_connected"
-                ? "Photo checking isn’t connected yet. For now, add food by hand on the Today tab."
-                : "Something went wrong checking this photo. Try again, or add the food by hand."}
+                ? "Photo checking needs the AI to be set up on the computer running the app. Until then, add food by hand on the Today tab."
+                : status === "not_food"
+                  ? "I couldn’t see any food in this photo. Try again from above, with the whole plate in view."
+                  : "Something went wrong checking this photo. Try again, or add the food by hand."}
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                 <button type="button" className="font-semibold underline underline-offset-4" onClick={() => setResult({ r: EXAMPLE_RESULT, example: true })}>
                   See an example result

@@ -26,7 +26,18 @@ export interface BodyInput {
   act: string | number;
   goal: Goal;
   style: PlanStyle;
+  /** Health notes; "kidney" keeps protein at the usual level. */
+  health?: string[];
 }
+
+/** Goals that plan a calorie deficit. */
+export const isLosing = (g: Goal) => g === "lose" || g === "cut";
+
+/**
+ * Protein per kg of body weight by goal. "cut" uses 2.0 g/kg, within the
+ * 1.6–2.2 g/kg range shown to protect muscle while eating less.
+ */
+export const PROTEIN_PER_KG: Record<Goal, number> = { keep: 1.2, lose: 1.6, gain: 1.6, cut: 2.0 };
 
 export interface Targets {
   bmr: number;
@@ -73,7 +84,7 @@ export function targets(p: BodyInput): Targets {
 
   let kcal = tdee;
   let capped = false;
-  if (p.goal === "lose") {
+  if (isLosing(p.goal)) {
     kcal = tdee - Math.min(MAX_DAILY_DEFICIT, tdee * MAX_DEFICIT_SHARE);
     if (kcal < floor) {
       // Hold at the safe minimum, but never ask someone to eat above maintenance to "lose".
@@ -84,8 +95,12 @@ export function targets(p: BodyInput): Targets {
     kcal = tdee + GAIN_SURPLUS;
   }
 
-  const protein = Math.round(w * (p.goal === "keep" ? 1.2 : 1.6) * (p.style === "protein" ? 1.1 : 1));
-  const fat = Math.round((kcal * (p.style === "lowcarb" ? 0.35 : 0.27)) / 9);
+  // No extra protein with a kidney condition: that needs a doctor's advice.
+  const kidney = (p.health ?? []).includes("kidney");
+  const perKg = kidney ? Math.min(PROTEIN_PER_KG[p.goal], PROTEIN_PER_KG.lose) : PROTEIN_PER_KG[p.goal];
+  const protein = Math.round(w * perKg * (p.style === "protein" && !kidney ? 1.1 : 1));
+  const fatShare = p.style === "lowcarb" ? 0.35 : p.goal === "cut" ? 0.25 : 0.27;
+  const fat = Math.round((kcal * fatShare) / 9);
   const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
 
   return {

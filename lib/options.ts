@@ -20,6 +20,7 @@ export const OPTS = {
   ],
   goal: [
     { v: "lose", l: "Lose fat", photo: "salad", hint: "A gentle cut, at most 500 kcal a day" },
+    { v: "cut", l: "Low calorie, high protein", photo: "paneer-bhurji", hint: "Lose fat, keep muscle: 2 g protein per kg" },
     { v: "keep", l: "Stay the same", photo: "thali", hint: "Eat what your body uses" },
     { v: "gain", l: "Build muscle", photo: "paneer-tikka", hint: "300 kcal extra, high protein" },
   ],
@@ -96,7 +97,7 @@ export const OPTS = {
     { v: "30", l: "Medium", photo: "dal-tadka", hint: "20 to 40 min · A proper home meal" },
     { v: "45", l: "I enjoy cooking", photo: "rajma-rice", hint: "40 min and more · Slow curries, bakes" },
   ],
-  mix: [{ v: "both", l: "Indian and world" }, { v: "indian", l: "Mostly Indian" }, { v: "world", l: "Mostly world" }],
+  mix: [{ v: "both", l: "Indian, with some world" }, { v: "indian", l: "Only Indian" }, { v: "world", l: "Mostly world" }],
   fruit: [
     { v: "banana", l: "Banana" }, { v: "apple", l: "Apple" }, { v: "papaya", l: "Papaya" }, { v: "orange", l: "Orange" },
     { v: "berries", l: "Berries" }, { v: "mango", l: "Mango" }, { v: "pomegranate", l: "Pomegranate" }, { v: "guava", l: "Guava" },

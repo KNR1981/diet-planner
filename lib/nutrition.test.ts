@@ -53,6 +53,25 @@ describe("targets", () => {
     expect(targets({ ...base, style: "protein" }).protein).toBe(Math.round(72 * 1.6 * 1.1));
   });
 
+  it("low calorie, high protein: same safe deficit as lose, 2 g protein per kg", () => {
+    const lose = targets(base), cut = targets({ ...base, goal: "cut" });
+    expect(cut.kcal).toBe(lose.kcal);
+    expect(cut.deficit).toBeLessThanOrEqual(500);
+    expect(cut.protein).toBe(Math.round(72 * 2.0));
+    expect(Math.abs(cut.protein * 4 + cut.carbs * 4 + cut.fat * 9 - cut.kcal)).toBeLessThan(10);
+    // Never below the floor, and never below maintenance when maintenance is under it.
+    const small = targets({ ...base, goal: "cut", sex: "f", w: 45, h: 150, age: 50, act: "1.2" });
+    expect(small.kcal).toBeGreaterThanOrEqual(Math.min(1200, small.tdee));
+    expect(small.deficit).toBeGreaterThanOrEqual(0);
+    const mid = targets({ ...base, goal: "cut", sex: "f", w: 55, h: 155, age: 40, act: "1.2" });
+    expect(mid.kcal).toBeGreaterThanOrEqual(1200);
+  });
+
+  it("keeps protein at the usual level with a kidney condition", () => {
+    expect(targets({ ...base, goal: "cut", health: ["kidney"] }).protein).toBe(Math.round(72 * 1.6));
+    expect(targets({ ...base, goal: "cut", style: "protein", health: ["kidney"] }).protein).toBe(Math.round(72 * 1.6));
+  });
+
   it("macros add up to roughly the calorie target", () => {
     const t = targets(base);
     expect(Math.abs(t.protein * 4 + t.carbs * 4 + t.fat * 9 - t.kcal)).toBeLessThan(10);

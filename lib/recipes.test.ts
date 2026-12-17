@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { targets } from "./nutrition";
 import { scaleQty } from "./quantity";
-import { BOOSTERS, boostersFor, COOK_LIMIT, libraryPlan, LIB, librarySwap, recipeById, recipeId } from "./recipes";
+import { foodsIn, nutritionOf } from "./foods";
+import { OPTS } from "./options";
+import { avoidsAll, BOOSTERS, boostersFor, COOK_LIMIT, libraryPlan, LIB, librarySwap, recipeById, recipeId } from "./recipes";
 import type { Diet, Meal, Profile } from "./types";
 
 /** kcal taken by a protein side on this meal (0 if none). */
@@ -95,12 +97,67 @@ describe("recipe choice", () => {
       for (const r of names({ ...base, diet, mix: "world" })) expect(r.ok, r.n).toContain(diet);
   });
 
-  it("gives every recipe calories that match its protein, carbs and fat", () => {
+  it("works out every recipe's nutrition from its ingredient weights", () => {
+    const RANGE = { b: [250, 600], l: [400, 700], d: [350, 700], s: [120, 300] } as const;
     for (const r of LIB) {
-      const fromMacros = r.p * 4 + r.c * 4 + r.f * 9;
-      expect(Math.abs(fromMacros - r.k) / r.k, r.n).toBeLessThanOrEqual(0.06);
+      const n = nutritionOf(r.g);
+      expect([r.k, r.p, r.c, r.f], r.n).toEqual([n.k, n.p, n.c, n.f]);
+      // Energy = 4p + 4c + 9f + 2 × fibre, so it sits just above the macro sum.
+      const macros = r.p * 4 + r.c * 4 + r.f * 9;
+      expect(r.k - macros, r.n).toBeGreaterThanOrEqual(-6);
+      expect(r.k - macros, r.n).toBeLessThanOrEqual(2 * n.fib + 6);
+      // A realistic single portion for the meal.
+      expect(r.k, r.n).toBeGreaterThanOrEqual(RANGE[r.t][0]);
+      expect(r.k, r.n).toBeLessThanOrEqual(RANGE[r.t][1]);
       expect(r.pl[0] + r.pl[1] + r.pl[2], r.n).toBe(100);
     }
+  });
+
+  it("lists every weighed food in the diets the recipe says it suits", () => {
+    for (const r of LIB) {
+      const kinds = new Set(foodsIn(r.g).map((x) => x.diet));
+      if (r.ok.includes("vegan")) expect([...kinds].every((k) => k === "plant"), r.n).toBe(true);
+      if (r.ok.includes("veg") || r.ok.includes("jain")) expect(kinds.has("egg") || kinds.has("meat"), r.n).toBe(false);
+      if (r.ok.includes("egg")) expect(kinds.has("meat"), r.n).toBe(false);
+      if (r.ok.includes("jain")) expect(foodsIn(r.g).some((x) => x.root), r.n).toBe(false);
+      if (r.ok.includes("jain") || r.ok.includes("vegan")) expect("honey" in r.g, r.n).toBe(false);
+    }
+  });
+
+  it("never plans a food the person avoids, for every single avoid choice and diet", () => {
+    for (const avoid of OPTS.avoid.map((o) => o.v))
+      for (const diet of ["veg", "egg", "non", "vegan", "jain"] as const)
+        for (const meals of ["3", "5"] as const)
+          for (let day = 0; day < 8; day++)
+            for (const m of libraryPlan({ ...base, diet, meals, avoid: [avoid] }, targets(base), day).meals) {
+              const r = LIB.find((x) => x.n === m.name)!;
+              expect(avoidsAll(r, [avoid]), `${diet} avoiding ${avoid}: ${r.n}`).toBe(true);
+            }
+  });
+
+  it("favours the foods the person picked", () => {
+    const likesChicken = names({ ...base, diet: "non", prot: ["chicken"], grain: [], veg: [] });
+    const any = names({ ...base, diet: "non", prot: [], grain: [], veg: [] });
+    const share = (rs: typeof LIB) => rs.filter((r) => "chicken" in r.g || "chickenBreast" in r.g).length / rs.length;
+    expect(share(likesChicken)).toBeGreaterThan(share(any));
+  });
+
+  it("puts protein-rich dishes first for low calorie, high protein", () => {
+    const avg = (rs: typeof LIB) => rs.reduce((a, r) => a + r.p / r.k, 0) / rs.length;
+    const cut = names({ ...base, goal: "cut", prot: [], grain: [], veg: [] });
+    const lose = names({ ...base, goal: "lose", prot: [], grain: [], veg: [] });
+    expect(avg(cut)).toBeGreaterThan(avg(lose));
+  });
+
+  it("keeps 'Indian and world' mostly Indian", () => {
+    let world = 0, all = 0;
+    for (let day = 0; day < 28; day++)
+      for (const m of libraryPlan({ ...base, mix: "both" }, targets(base), day).meals) {
+        all++;
+        if (LIB.find((r) => r.n === m.name)!.w) world++;
+      }
+    expect(world / all).toBeLessThanOrEqual(0.3);
+    expect(world).toBeGreaterThan(0);
   });
 
   it("has a unique name for every recipe", () => {

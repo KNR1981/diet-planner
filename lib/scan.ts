@@ -69,10 +69,44 @@ export const EXAMPLE_RESULT: ScanResult = {
   note: "Chutney and any ghee on top can change this a lot.",
 };
 
-export type ScanOutcome = { result: ScanResult } | { error: "not_connected" | "failed" };
+export type ScanError = "not_connected" | "not_food" | "failed";
+export type ScanOutcome = { result: ScanResult } | { error: ScanError };
 
-/** Not connected yet. Later: shrink the photo, POST it to a server route, validate the reply. */
-export async function analyzeFoodPhoto(_photo: Blob): Promise<ScanOutcome> {
-  void _photo;
-  return { error: "not_connected" };
+/** Longest side of the photo sent for checking: enough detail, small upload. */
+export const SCAN_MAX_PX = 1024;
+
+/**
+ * Send a JPEG (base64, no data: prefix) to the scan route and check the reply.
+ * `base` is "" on the web and the laptop's address on the phone.
+ */
+export async function requestScan(base: string, data: string, mediaType = "image/jpeg"): Promise<ScanOutcome> {
+  try {
+    const res = await fetch(`${base}/api/scan`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mediaType, data }),
+    });
+    const body = await res.json().catch(() => null);
+    if (res.ok && body?.result && Array.isArray(body.result.items)) return { result: body.result as ScanResult };
+    const e = body?.error;
+    return { error: e === "not_connected" || e === "not_food" ? e : "failed" };
+  } catch {
+    return { error: "failed" };
+  }
+}
+
+/** Web: shrink the photo in the browser, then check it. */
+export async function analyzeFoodPhoto(photo: Blob): Promise<ScanOutcome> {
+  try {
+    const img = await createImageBitmap(photo);
+    const k = Math.min(1, SCAN_MAX_PX / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * k);
+    canvas.height = Math.round(img.height * k);
+    canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const data = canvas.toDataURL("image/jpeg", 0.85).split(",")[1];
+    return requestScan("", data);
+  } catch {
+    return { error: "failed" };
+  }
 }

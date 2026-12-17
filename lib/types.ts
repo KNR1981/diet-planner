@@ -1,5 +1,6 @@
 export type Sex = "m" | "f";
-export type Goal = "lose" | "keep" | "gain";
+/** "cut" = lose fat on a high-protein plan (same safe deficit as "lose"). */
+export type Goal = "lose" | "cut" | "keep" | "gain";
 export type Diet = "veg" | "egg" | "non" | "vegan" | "jain";
 export type PlanStyle = "balanced" | "protein" | "lowcarb";
 export type MealsPerDay = "3" | "4" | "5";

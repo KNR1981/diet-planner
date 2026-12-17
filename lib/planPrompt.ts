@@ -10,7 +10,7 @@ export const ProfileSchema = z.object({
   h: z.coerce.number().min(120).max(230),
   w: z.coerce.number().min(30).max(250),
   act: z.enum(["1.2", "1.375", "1.55", "1.725"]),
-  goal: z.enum(["lose", "keep", "gain"]),
+  goal: z.enum(["lose", "cut", "keep", "gain"]),
   days: z.enum(["7", "14", "30", "60", "90"]),
   diet: z.enum(["veg", "egg", "non", "vegan", "jain"]),
   cuisine: z.string().max(20).optional(),
@@ -56,7 +56,7 @@ export const SYSTEM_PROMPT = `You are a careful nutrition planner for people coo
 
 export function profileText(p: Profile, t: Targets): string {
   const slots = mealSlots(p.meals, t.kcal).map((s) => `${s.slot} ~${s.kcal} kcal`).join(", ");
-  return `Person: ${p.sex === "f" ? "female" : "male"}, ${p.age} years, ${p.h} cm, ${p.w} kg. Goal: ${label("goal", p.goal)}. Diet: ${dietText(p)}. Recipes: ${MIX_TEXT[p.mix ?? "both"]}. Plan style: ${label("style", p.style)}.
+  return `Person: ${p.sex === "f" ? "female" : "male"}, ${p.age} years, ${p.h} cm, ${p.w} kg. Goal: ${label("goal", p.goal)}${p.goal === "cut" ? " (fat loss: make every meal protein-rich and filling, with lean proteins, dals and vegetables, and little oil)" : ""}. Diet: ${dietText(p)}. Recipes: ${MIX_TEXT[p.mix ?? "both"]}. Plan style: ${label("style", p.style)}.
 Daily target: ${t.kcal} kcal, protein ${t.protein} g, carbs about ${t.carbs} g, fat about ${t.fat} g. Meals: ${slots}.
 Ingredients they like. Proteins: ${p.prot.join(", ") || "any suitable"}; grains: ${p.grain.join(", ") || "any whole grain"}; vegetables: ${p.veg.join(", ") || "any seasonal"}; fruits: ${(p.fruit ?? []).join(", ") || "any seasonal"}.${p.shops?.length ? ` They shop at ${p.shops.join(", ")}: use ingredients these shops usually stock.` : ""}
 Avoid completely: ${p.avoid.join(", ") || "nothing"}. Cooking: ${COOK_TEXT[p.cook] ?? `up to ${p.cook} minutes`} per meal; keep recipes simple, with few steps. Budget: ${label("budget", p.budget)}.${p.health.length ? `\nHealth notes: ${p.health.join(", ")}. Keep the plan gentle and conventional; do not give medical advice.` : ""}`;

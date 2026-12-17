@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useRef, useState, type ComponentRef } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { LIMITS, projectedLossKg, targets, validateBody } from "@shared/nutrition";
+import { isLosing, LIMITS, projectedLossKg, targets, validateBody } from "@shared/nutrition";
 import { allowProtein, label, OPTS, proteinTag, type Opt } from "@shared/options";
 import type { Profile } from "@shared/types";
 import { clone, todayKey, update, useStore } from "../store";
@@ -395,9 +395,10 @@ function Summary({ d }: { d: Draft }) {
           </Row>
         ))}
       </Card>
-      {d.goal === "lose" ? (
+      {isLosing(d.goal) ? (
         <T kind="small">
           That&apos;s about {tg.deficit} kcal under your maintenance of {tg.tdee}, roughly {projectedLossKg(tg.deficit, days).toFixed(1)} kg over {days} days if you stick to it.
+          {d.goal === "cut" ? ` Protein is set high, ${tg.protein} g a day, to keep your muscle while you lose fat.` : ""}
           {tg.capped ? ` We held you at the safe minimum of ${tg.floor} kcal.` : ""}
         </T>
       ) : null}

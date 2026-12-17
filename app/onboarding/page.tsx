@@ -6,7 +6,7 @@ import { ChipGroup } from "@/components/Chips";
 import { FoodImage } from "@/components/FoodImage";
 import { DISCLAIMER, HealthNote } from "@/components/HealthNote";
 import { Icon } from "@/components/Icon";
-import { projectedLossKg, targets, validateBody } from "@/lib/nutrition";
+import { isLosing, projectedLossKg, targets, validateBody } from "@/lib/nutrition";
 import { allowProtein, label, OPTS, proteinTag, type Opt } from "@/lib/options";
 import { todayKey, update, useStore } from "@/lib/store";
 import type { Profile } from "@/lib/types";
@@ -314,8 +314,9 @@ function Summary({ d }: { d: Draft }) {
   const days = Number(d.days);
   const delta = t.kcal - t.tdee;
   let note =
-    p.goal === "lose"
-      ? `That's about ${t.deficit} kcal under your maintenance of ${t.tdee} kcal, roughly ${projectedLossKg(t.deficit, days).toFixed(1)} kg over ${days} days if you stick to it.`
+    isLosing(p.goal)
+      ? `That's about ${t.deficit} kcal under your maintenance of ${t.tdee} kcal, roughly ${projectedLossKg(t.deficit, days).toFixed(1)} kg over ${days} days if you stick to it.` +
+        (p.goal === "cut" ? ` Protein is set high, ${t.protein} g a day, to keep your muscle while you lose fat.` : "")
       : p.goal === "gain"
         ? `That's 300 kcal above your maintenance of ${t.tdee} kcal, for a slow, lean gain. Pair it with strength training.`
         : `This matches your maintenance of about ${t.tdee} kcal.`;

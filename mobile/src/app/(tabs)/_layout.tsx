@@ -36,6 +36,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: "Today", tabBarIcon: icon("sunny", "sunny-outline") }} />
       <Tabs.Screen name="plan" options={{ title: "Plan", tabBarIcon: icon("restaurant", "restaurant-outline") }} />
+      <Tabs.Screen name="scan" options={{ title: "Scan", tabBarIcon: icon("camera", "camera-outline") }} />
       <Tabs.Screen name="recipes" options={{ title: "Recipes", tabBarIcon: icon("book", "book-outline") }} />
       <Tabs.Screen name="workout" options={{ title: "Workout", tabBarIcon: icon("barbell", "barbell-outline") }} />
     </Tabs>
