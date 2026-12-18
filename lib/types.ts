@@ -33,6 +33,10 @@ export interface Profile {
   budget: string;
   health: string[]; // pregnancy, diabetes, heart, kidney
   start?: string; // YYYY-MM-DD
+  /** Learned from weigh-ins (lib/adapt.ts): multiplies the formula's normal burn. */
+  burnFactor?: number;
+  /** When burnFactor was last updated, YYYY-MM-DD. */
+  burnAt?: string;
 }
 
 export interface Plate {
@@ -93,4 +97,6 @@ export interface DayLog {
   food: FoodEntry[];
   moves: WorkoutEntry[];
   ate: number[];
+  /** Morning weigh-in, kg. */
+  weight?: number;
 }

@@ -28,6 +28,8 @@ export interface BodyInput {
   style: PlanStyle;
   /** Health notes; "kidney" keeps protein at the usual level. */
   health?: string[];
+  /** Learned from weigh-ins (lib/adapt.ts); 1 or missing = the formula as is. */
+  burnFactor?: number;
 }
 
 /** Goals that plan a calorie deficit. */
@@ -79,7 +81,8 @@ export function bmr(sex: Sex, weightKg: number, heightCm: number, age: number): 
 export function targets(p: BodyInput): Targets {
   const w = num(p.w, 70), h = num(p.h, 170), a = num(p.age, 25);
   const base = bmr(p.sex, w, h, a);
-  const tdee = base * num(p.act, 1.375);
+  const learned = Math.min(1.2, Math.max(0.8, num(p.burnFactor, 1) || 1));
+  const tdee = base * num(p.act, 1.375) * learned;
   const floor = CALORIE_FLOOR[p.sex];
 
   let kcal = tdee;

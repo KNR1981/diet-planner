@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { FoodImage } from "@/components/FoodImage";
 import { HealthNote } from "@/components/HealthNote";
 import { Icon } from "@/components/Icon";
+import { WeightCard } from "@/components/WeightCard";
 import { dayBalance, planDay, targets, workoutBurn } from "@/lib/nutrition";
 import { label } from "@/lib/options";
 import { getDay, todayKey, updateDay } from "@/lib/store";
@@ -15,12 +16,12 @@ export default function TodayPage() {
   const ctx = useProfileOrRedirect();
   if (!ctx) return <p className="py-16 text-center text-mut">Loading your day…</p>;
   const date = todayKey();
-  return <Today profile={ctx.profile} day={getDay(ctx.s, date)} date={date} />;
+  return <Today profile={ctx.profile} day={getDay(ctx.s, date)} days={ctx.s.days} date={date} />;
 }
 
 const sum = (a: { [k: string]: unknown }[], k: string) => a.reduce((s, x) => s + (Number(x[k]) || 0), 0);
 
-function Today({ profile: p, day, date }: { profile: Profile; day: DayLog; date: string }) {
+function Today({ profile: p, day, days, date }: { profile: Profile; day: DayLog; days: Record<string, DayLog>; date: string }) {
   const t = targets(p);
   const eaten = sum(day.food as never, "kcal");
   const protein = sum(day.food as never, "protein");
@@ -77,11 +78,12 @@ function Today({ profile: p, day, date }: { profile: Profile; day: DayLog; date:
         </span>
         <Icon name="arrow" className="size-5 text-mut" />
       </Link>
+      <WeightCard key={date} profile={p} days={days} date={date} />
       <div className="grid gap-5 md:grid-cols-2">
         <section className="card p-5">
           <h2 className="h2">Today&rsquo;s balance</h2>
           <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2">
-            <dt className="text-mut">Your body&rsquo;s normal burn</dt><dd className="font-semibold">{t.tdee} kcal</dd>
+            <dt className="text-mut">Your body&rsquo;s normal burn{p.burnFactor && p.burnFactor !== 1 ? " (learned)" : ""}</dt><dd className="font-semibold">{t.tdee} kcal</dd>
             <dt className="text-mut">+ Workouts</dt><dd className="font-semibold">{Math.round(burned)} kcal</dd>
             <dt className="text-mut">− Eaten</dt><dd className="font-semibold">{Math.round(eaten)} kcal</dd>
           </dl>

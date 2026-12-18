@@ -10,12 +10,13 @@ import { dayNumber, makeTodayPlan, sum, toggleEaten } from "../../plan";
 import { getDay, todayKey, useStore } from "../../store";
 import { Button, Card, Note, Photo, Row, Screen, T } from "../../ui/kit";
 import { font, useTheme } from "../../ui/theme";
+import { WeightCard } from "../../WeightCard";
 
 export default function TodayScreen() {
   const s = useStore();
   if (!s?.profile) return null;
   const date = todayKey();
-  return <Today p={s.profile} day={getDay(s, date)} />;
+  return <Today p={s.profile} day={getDay(s, date)} days={s.days} date={date} />;
 }
 
 function greeting() {
@@ -23,7 +24,7 @@ function greeting() {
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 }
 
-function Today({ p, day }: { p: Profile; day: DayLog }) {
+function Today({ p, day, days, date }: { p: Profile; day: DayLog; days: Record<string, DayLog>; date: string }) {
   const t = useTheme();
   const tg = targets(p);
   const eaten = sum(day.food, "kcal");
@@ -89,6 +90,7 @@ function Today({ p, day }: { p: Profile; day: DayLog }) {
           <Ionicons name="chevron-forward" size={20} color={t.mut} />
         </Card>
       </Pressable>
+      <WeightCard key={date} p={p} days={days} date={date} />
       <Note />
     </Screen>
   );
