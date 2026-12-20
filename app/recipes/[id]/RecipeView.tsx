@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { BrandPicks } from "@/components/BrandPicks";
 import { FoodImage } from "@/components/FoodImage";
 import { Icon } from "@/components/Icon";
 import { VegMark } from "@/components/VegMark";
+import { brandGuide } from "@/lib/brands";
 import { targets } from "@/lib/nutrition";
 import { recipeById, recipeForPerson, recipeKind, recipeMeal } from "@/lib/recipes";
 import { todayKey, updateDay, useStore } from "@/lib/store";
@@ -17,6 +19,7 @@ export function RecipeView({ id }: { id: string }) {
   // Scaled to the person's calories for this meal once we know them; the listed portion until then.
   const m = p ? recipeForPerson(r, p, targets(p)) : recipeMeal(r);
   const veg = recipeKind(r) === "veg";
+  const guide = brandGuide(m.ingredients, p);
 
   const ate = () => {
     updateDay(todayKey(), (d) => {
@@ -76,6 +79,8 @@ export function RecipeView({ id }: { id: string }) {
             ))}
           </ol>
         </section>
+
+        {guide ? <BrandPicks guide={guide} /> : null}
 
         <p className="text-sm text-mut">Calories and protein are estimates, not medical advice. The photo shows a typical version of the dish.</p>
       </div>

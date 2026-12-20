@@ -91,6 +91,7 @@ export const FOODS = {
   // Fats, nuts and seeds
   oil: plant(0, 0, 100, 0), // one tsp ≈ 5 g
   peanuts: plant(25.8, 7.6, 49.2, 8.5, { avoid: ["nuts"] }),
+  almonds: plant(21.2, 9.1, 49.9, 12.5, { avoid: ["nuts"] }),
   peanutButter: plant(22.5, 17.5, 51.0, 4.8, { avoid: ["nuts"] }),
   walnuts: plant(15.2, 7.0, 65.2, 6.7, { avoid: ["nuts"] }),
   flaxSeeds: plant(18.3, 1.6, 42.2, 27.3),

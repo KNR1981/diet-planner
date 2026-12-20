@@ -6,9 +6,11 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { brandGuide } from "@shared/brands";
 import { targets } from "@shared/nutrition";
 import { MEAL_TYPE_NAME, recipeById, recipeForPerson, recipeMeal } from "@shared/recipes";
 import type { Meal } from "@shared/types";
+import { BrandPicks } from "../../BrandPicks";
 import { isVeg, recipeFor, toggleEaten } from "../../plan";
 import { getDay, todayKey, updateDay, useStore } from "../../store";
 import { Button, Photo, Pill, Row, T, VegMark } from "../../ui/kit";
@@ -44,6 +46,8 @@ export default function RecipeScreen() {
   const scaled = !!p;
   const veg = lib ? isVeg(lib) : p?.diet !== "non";
   const kind = lib ? `${lib.w ? "World" : "Indian"} · ${planMeal ? planMeal.slot : MEAL_TYPE_NAME[lib.t]}` : meal.slot;
+
+  const guide = brandGuide(meal.ingredients, p);
 
   const logIt = () => {
     if (planMeal) {
@@ -105,6 +109,7 @@ export default function RecipeScreen() {
               <T style={{ flex: 1, paddingTop: 4 }}>{st}</T>
             </Row>
           ))}
+          {guide ? <BrandPicks guide={guide} /> : null}
           <T kind="small" style={{ marginTop: 10 }}>Calories and macros are estimates, not medical advice.</T>
         </View>
       </ScrollView>
