@@ -186,6 +186,21 @@ describe("recipe choice", () => {
   });
 });
 
+describe("foods they ticked", () => {
+  const breakfasts = (p: Profile) => Array.from({ length: 30 }, (_, d) => recipeById(recipeId({ n: libraryPlan(p, targets(p), d + 1).meals[0].name }))!);
+  const oatDays = (p: Profile) => breakfasts(p).filter((r) => "oats" in r.g).length;
+  const picky: Profile = { ...base, grain: ["brown rice", "roti", "oats"], cook: "15" };
+
+  it.each(["lose", "cut"] as const)("serves oats to someone who ticked them, even with only Indian dishes (%s)", (goal) => {
+    expect(oatDays({ ...picky, goal, mix: "indian" })).toBeGreaterThanOrEqual(5);
+    expect(oatDays({ ...picky, goal, mix: "both" })).toBeGreaterThan(oatDays({ ...picky, goal, mix: "both", grain: ["brown rice", "roti"] }));
+  });
+
+  it("still never serves oats to someone avoiding gluten", () => {
+    expect(oatDays({ ...picky, mix: "indian", avoid: ["gluten"] })).toBe(0);
+  });
+});
+
 describe("librarySwap", () => {
   it("swaps to a different dish with the same calories and similar protein", () => {
     const p = base;

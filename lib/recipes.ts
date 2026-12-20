@@ -364,6 +364,16 @@ function pool(t: MealType, p: PoolProfile, world?: boolean): Recipe[] {
   const ranked = a.map((r, i) => ({ r, s: score(r), i })).sort((x, y) => y.s - x.s || x.i - y.i);
   const keep = Math.min(a.length, Math.max(3, Math.ceil(a.length * 0.6)));
   const top = new Set(ranked.slice(0, keep).map((x) => x.r));
+  // Every protein and grain they ticked gets a place: protein picks score higher,
+  // so without this a ticked grain such as oats could be ranked out for good.
+  for (const kind of ["prot", "grain"] as const) {
+    for (const v of p[kind] ?? []) {
+      const has = (r: Recipe) => foodsIn(r.g).some((x) => x.pick?.kind === kind && x.pick.v === v);
+      if ([...top].some(has)) continue;
+      const best = ranked.find((x) => has(x.r));
+      if (best) top.add(best.r);
+    }
+  }
   return a.filter((r) => top.has(r)); // library order, so days rotate predictably
 }
 
@@ -451,8 +461,10 @@ export function libraryPlan(p: Profile, t: Targets, dayN: number): DayPlan {
   const slots = MEAL_SPLIT[p.meals].map(([slot, share], i) => {
     const world = worldSlot(p, dayN, i);
     const a = pool(typeOf(slot), p, world);
-    // World slots come every 4th step, so count them separately to rotate through all world dishes.
-    const n = world ? Math.floor((dayN + i) / 4) : dayN + i;
+    // World slots come every 4th step, so count world and Indian slots separately:
+    // each list then rotates through all of its dishes.
+    const step = dayN + i, worlds = Math.floor(step / 4);
+    const n = world === undefined ? step : world ? worlds : step - worlds;
     return { slot, kcal: t.kcal * share, r: a[n % a.length] };
   });
   let meals = slots.map((s) => fromRecipe(s.r, s.kcal, s.slot));
